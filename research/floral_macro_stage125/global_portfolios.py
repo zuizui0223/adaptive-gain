@@ -27,7 +27,9 @@ MAPPING={
  "latitude":("y","decimalLatitude","latitude"),
  "interaction":("interactionTypeName","interaction_type","interactionType"),
  "reference":("referenceCitation","reference_citation","citation","reference"),
- "source":("ref","source","dataset","datasetName")}
+ "source":("database","ref","source","dataset","datasetName"),
+ "reference_doi":("referenceDoi",),
+ "source_doi":("sourceDOI",)}
 DIRECT={"visitsflowersof","hasflowersvisitedby","pollinates","pollinatedby","visitsflowerof","flowervisitorof","hasflowervisitor"}
 def norm(s):return "".join(c for c in str(s).casefold() if c.isalnum())
 def digest(path,kind):
@@ -45,15 +47,23 @@ def columns(path):
         # fields exist, fail rather than guessing which identifies records.
         if len(hits)==1:result[label]=hits[0]
     return h,result
+def morphology_states(m):
+    m=m.dropna(subset=["tube","shape","symmetry"]).copy()
+    if m.empty:raise ValueError("no complete original morphology rows")
+    if m.species.duplicated().any():raise ValueError("ambiguous morphology species")
+    cuts=np.unique(np.quantile(m["tube"],[.25,.5,.75]))
+    # DataFrame.shape is the two-element dimension tuple, NOT the shape
+    # column. Access every trait by its explicit column key.
+    m["state"]=list(zip(np.digitize(m["tube"],cuts),m["shape"],m["symmetry"]))
+    return m,cuts
+
 def traits(author,archives):
     raw=members(author)
     if any(hashlib.sha256(raw[k]).hexdigest()!=HASHES[k] for k in HASHES):raise ValueError("original morphology SHA drift")
     m,_=read_table(raw["morphology"],"morphology")
-    m=m.dropna(subset=["tube","shape","symmetry"]).copy()
     # Fit bins on all source morphology traits, without interaction outcomes.
     # Author tube scale kept separate from NHM cm.
-    cuts=np.unique(np.quantile(m.tube,[.25,.5,.75]))
-    m["state"]=list(zip(np.digitize(m.tube,cuts),m.shape,m.symmetry))
+    m,cuts=morphology_states(m)
     t=read(archives,14313209081);t["species"]=t.taxon.map(species)
     t=t.dropna(subset=["species"]).copy()
     t["tube_min"]=t["corolla tube min. length [cm]"].map(num)
@@ -61,6 +71,7 @@ def traits(author,archives):
     t["hue"]=t.apply(hue,axis=1)
     t=t[t.tube_min.notna()&t.tube_max.notna()&t.tube_min.le(t.tube_max)&t.hue.notna()&t.hue.ne("multiple_hue_words")].copy()
     if t.species.duplicated().any():raise ValueError("NHM ambiguous species")
+    if t.empty:raise ValueError("no complete original NHM tube/hue rows")
     cuts2=np.unique(np.quantile(t.tube_max,[.25,.5,.75]))
     t["state"]=list(zip(np.digitize(t.tube_max,cuts2),t.hue))
     return {"author_morphology":m[["species","state"]],"NHM_tube_hue":t[["species","state"]]},{"author_log1p_tube_cuts":cuts.tolist(),"NHM_cm_tube_cuts":cuts2.tolist()}
@@ -76,11 +87,14 @@ def locate(df,tree,codes):
 def read_global(path,cols,panel_names,tree,codes,native):
     mapper={v:k for k,v in cols.items()}
     chunks=[];n=0;types=Counter();bees=set();plants=set();geo=0;match=0;native_n=0
+    transformer=Transformer.from_crs(4326,6933,always_xy=True)
+    databases=Counter();native_types=Counter();direct_types=Counter()
     # Separate exact direct flower/pollination labels from broader all
     # recorded associations; unspecified interaction types are never direct.
     for raw in pd.read_csv(path,usecols=list(mapper),chunksize=100000,dtype=str,low_memory=False):
         n+=len(raw);d=raw.rename(columns=mapper)
         types.update(d.interaction.fillna("MISSING"))
+        if "source" in d:databases.update(d["source"].fillna("MISSING"))
         d["bee"]=d.bee.map(species);d["plant"]=d.plant.map(species);d["bee_family"]=d.bee_family.str.casefold().str.strip()
         d=d[d.bee.notna()&d.plant.notna()&d.bee_family.isin(FAMILIES)].copy()
         bees.update(d.bee);plants.update(d.plant)
@@ -94,18 +108,22 @@ def read_global(path,cols,panel_names,tree,codes,native):
         mask=[sp in native.get(region,set()) for sp,region in zip(d.plant,d.region)]
         d=d[np.asarray(mask,dtype=bool)].copy();native_n+=len(d)
         if not len(d):continue
+        native_types.update(d.interaction.fillna("MISSING"))
         d["direct"]=d.interaction.map(norm).isin(DIRECT)
+        direct_types.update(d.loc[d.direct,"interaction"].fillna("MISSING"))
         # Use exact literal reference as provenance, not presumed study ID.
         # Missing reference never becomes a fabricated independent source.
         d["reference"]=d.get("reference",pd.Series(index=d.index,dtype=object))
         d["source"]=d.get("source",pd.Series(index=d.index,dtype=object))
-        x,y=Transformer.from_crs(4326,6933,always_xy=True).transform(d.longitude.to_numpy(),d.latitude.to_numpy())
+        for field in ("reference_doi","source_doi"):
+            if field not in d:d[field]=None
+        x,y=transformer.transform(d.longitude.to_numpy(),d.latitude.to_numpy())
         for scale in (500000,1000000):
             d["x"+str(scale)]=np.floor(x/scale).astype(int);d["y"+str(scale)]=np.floor(y/scale).astype(int)
-        chunks.append(d[["bee","plant","bee_family","region","direct","reference","source","x500000","y500000","x1000000","y1000000"]])
+        chunks.append(d[["bee","plant","bee_family","region","direct","reference","source","reference_doi","source_doi","x500000","y500000","x1000000","y1000000"]])
     if n!=981982:raise ValueError("published original source record count drift "+str(n))
     out=pd.concat(chunks,ignore_index=True).drop_duplicates() if chunks else pd.DataFrame()
-    return out,{"source_rows":n,"strict_bee_species":len(bees),"strict_plant_species":len(plants),"coordinate_valid_rows":geo,"trait_matched_coordinate_rows":match,"native_TDWG3_matched_rows":native_n,"interaction_type_counts":dict(types)}
+    return out,{"source_rows":n,"strict_bee_species":len(bees),"strict_plant_species":len(plants),"coordinate_valid_rows":geo,"trait_matched_coordinate_rows":match,"native_TDWG3_matched_rows":native_n,"interaction_type_counts":dict(types),"database_counts":dict(databases),"native_matched_interaction_types":dict(native_types),"native_direct_interaction_types":dict(direct_types)}
 def profile(host,pool,family,states,k):
     # Match host plant family composition exactly; the comparison pool is
     # other recorded plants, NOT an independently measured available flora.
@@ -178,12 +196,15 @@ def pair_test(d,state,family,scale):
     return result,records
 def run(path,author,archives,wcvp,tdwg,outdir):
     if digest(path,"md5")!=MD5:raise ValueError("Zenodo original CSV MD5 mismatch")
+    source_sha=digest(path,"sha256")
+    if source_sha!="d4b2ddbf988a02095ebb7ac8da904896c6d8e99e78336215ad56b6a6d60080a0":
+        raise ValueError("Stage125 first original CSV SHA256 changed")
     headers,cols=columns(path)
     outdir.mkdir(parents=True,exist_ok=True)
     # Publish actual schema even if no safe semantic mapping.
-    receipt={"original_md5":MD5,"source_sha256":digest(path,"sha256"),"headers":headers,"exact_header_mapping":cols}
+    receipt={"original_md5":MD5,"source_sha256":source_sha,"headers":headers,"exact_header_mapping":cols}
     (outdir/"stage125_original_schema.json").write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n")
-    required={"bee","plant","bee_family","longitude","latitude","interaction"}
+    required={"bee","plant","bee_family","longitude","latitude","interaction","source","reference","reference_doi","source_doi"}
     if not required<=set(cols):raise ValueError("source schema needs review; no inferred columns")
     panels,cut=traits(author,archives);names=set().union(*(set(x.species) for x in panels.values()))
     native,meta=wcvp_regions(wcvp,names)
@@ -195,6 +216,12 @@ def run(path,author,archives,wcvp,tdwg,outdir):
     family={p:f for p,f in family.items() if p in names}
     tree,codes,geo_audit=geometries(tdwg)
     data,raw=read_global(path,cols,names,tree,codes,native)
+    if not len(data):raise ValueError("no native source/trait matches")
+    # Compact derived checkpoint of unique observed edges at grid resolution,
+    # with database and citation provenance only, no raw records or coordinates.
+    # CC BY 4.0 original Noori et al. DOI 10.5281/zenodo.18303036.
+    data.to_csv(outdir/"stage125_native_trait_matched_edge_checkpoint.csv.gz",index=False,compression={"method":"gzip","mtime":0})
+    (outdir/"stage125_source_match_checkpoint.json").write_text(json.dumps({"source":receipt,"global_source_audit":raw,"trait_panels":{k:len(v) for k,v in panels.items()},"WCVP_source_audit":meta,"source_geo_audit":geo_audit,"no_portfolio_results_yet":True},indent=2,sort_keys=True)+"\n")
     result={"doi":"10.5281/zenodo.18303036","source":receipt,"global_source_audit":raw,"WCVP_source_audit":meta,"source_geo_audit":geo_audit,"trait_bins_outcome_blind":cut,"panels":{},"native_range_not_local_availability":True,"direct_types_only_vs_all_associations_separate":True,"prior_37_floral_outcome_rows_not_joined":True,"no_cognitive_or_causal_adaptation_claim":True}
     allrows=[]
     for label,t in panels.items():
