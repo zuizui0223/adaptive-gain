@@ -187,7 +187,11 @@ def run(path,author,archives,wcvp,tdwg,outdir):
     if not required<=set(cols):raise ValueError("source schema needs review; no inferred columns")
     panels,cut=traits(author,archives);names=set().union(*(set(x.species) for x in panels.values()))
     native,meta=wcvp_regions(wcvp,names)
-    family,_=source_families(wcvp,names)
+    # The Stage88 source-family reader verifies >=50k accepted names, so
+    # give it the full original NHM source universe plus the new panel names,
+    # then restrict the result to the two prespecified panels.
+    full_source_names=set(read(archives,14313209081).taxon.map(species).dropna())
+    family,_=source_families(wcvp,names|full_source_names)
     family={p:f for p,f in family.items() if p in names}
     tree,codes,geo_audit=geometries(tdwg)
     data,raw=read_global(path,cols,names,tree,codes,native)
