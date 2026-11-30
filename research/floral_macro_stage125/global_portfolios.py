@@ -38,8 +38,13 @@ def digest(path,kind):
         for b in iter(lambda:f.read(4*1024*1024),b""):h.update(b)
     return h.hexdigest()
 def columns(path):
-    with path.open(encoding="utf-8-sig",newline="") as f:
-        h=next(csv.reader(f))
+    # Decode ONLY the original header line. TextIOWrapper read-ahead
+    # can decode non-UTF8 body bytes before returning the ASCII header.
+    with path.open("rb") as f:
+        raw=f.readline(1_000_000)
+    if not raw.endswith(b"\n") or len(raw)>=1_000_000:
+        raise ValueError("invalid/oversized source CSV header")
+    h=next(csv.reader([raw.decode("utf-8-sig")]))
     result={}
     for label,aliases in MAPPING.items():
         hits=[v for v in h if v in aliases]
