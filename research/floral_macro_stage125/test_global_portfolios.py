@@ -1,6 +1,6 @@
 import unittest
 import numpy as np,pandas as pd
-from global_portfolios import profile,pair_test,supported,morphology_states,columns
+from global_portfolios import profile,pair_test,supported,morphology_states,columns,source_chunks,read_global
 class TestPortfolios(unittest.TestCase):
     def test_local_family_conditioning(self):
         fam={"a":"f","b":"f","c":"g","d":"g"}
@@ -52,4 +52,25 @@ class TestPortfolios(unittest.TestCase):
         r,rows=pair_test(q,{}, {},500000)
         self.assertEqual(r["n_receiver_species"],0)
         self.assertEqual(rows,[])
+    def test_mixed_original_byte_csv_no_loss_and_native_join(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from shapely.geometry import box
+        from shapely.strtree import STRtree
+        with TemporaryDirectory() as td:
+            p=Path(td)/"source.csv"
+            header=b"bee_species,plant_species,bee_family,x,y,interactionTypeName,database,referenceCitation,referenceDoi,sourceDOI\n"
+            latin=b"Bombus terrestris,Trifolium pratense,Apidae,10,20,visitsFlowersOf,source,Auteur \xfa,10.1/a,10.1/b\n"
+            utf=b"Bombus terrestris,Trifolium pratense,Apidae,10,20,visitsFlowersOf,source,Auteur \xc3\xba,10.1/c,10.1/b\n"
+            p.write_bytes(header+latin+utf)
+            _,c=columns(p)
+            frame=next(source_chunks(p,c,5))
+            self.assertEqual(frame.reference.iloc[0].encode("latin-1"),b"Auteur \xfa")
+            self.assertEqual(frame.reference.iloc[1].encode("latin-1"),b"Auteur \xc3\xba")
+            z,a=read_global(p,c,{"trifolium pratense"},STRtree([box(9,19,11,21)]),["TEST"],{"TEST":{"trifolium pratense"}},expected_rows=2)
+            self.assertEqual(len(z),2)
+            self.assertEqual(a["nonascii_original_byte_rows"],2)
+            self.assertEqual(a["native_TDWG3_matched_rows"],2)
+            self.assertTrue(z.direct.all())
+            self.assertEqual(z.reference.nunique(),2)
 if __name__=="__main__":unittest.main()

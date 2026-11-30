@@ -84,18 +84,40 @@ def locate(df,tree,codes):
     for i,j in zip(hits[0],hits[1]):
         if i in unique:result[i]=codes[j]
     return result
-def read_global(path,cols,panel_names,tree,codes,native):
+# Original SHA-verified CSV has at least one non-UTF8 byte (0xfa).
+# Latin-1 is a reversible byte-to-codepoint representation, NOT a claim
+# about the original human-language encoding. ASCII schema/species/coordinates
+# stay exact. Non-ASCII provenance strings are byte-identities, not normalized
+# human-readable citations. Never use encoding_errors="ignore"/"replace".
+SOURCE_CODEC="latin-1"
+def source_chunks(path,cols,chunksize=100000):
     mapper={v:k for k,v in cols.items()}
+    for raw in pd.read_csv(path,usecols=list(mapper),chunksize=chunksize,
+                           dtype=str,low_memory=False,encoding=SOURCE_CODEC,
+                           encoding_errors="strict",keep_default_na=False):
+        yield raw.rename(columns=mapper)
+
+def read_global(path,cols,panel_names,tree,codes,native,expected_rows=981982):
     chunks=[];n=0;types=Counter();bees=set();plants=set();geo=0;match=0;native_n=0
     transformer=Transformer.from_crs(4326,6933,always_xy=True)
-    databases=Counter();native_types=Counter();direct_types=Counter()
+    databases=Counter();native_types=Counter();direct_types=Counter();nonascii=Counter();nonascii_rows=0
     # Separate exact direct flower/pollination labels from broader all
     # recorded associations; unspecified interaction types are never direct.
-    for raw in pd.read_csv(path,usecols=list(mapper),chunksize=100000,dtype=str,low_memory=False):
-        n+=len(raw);d=raw.rename(columns=mapper)
-        types.update(d.interaction.fillna("MISSING"))
-        if "source" in d:databases.update(d["source"].fillna("MISSING"))
-        d["bee"]=d.bee.map(species);d["plant"]=d.plant.map(species);d["bee_family"]=d.bee_family.str.casefold().str.strip()
+    for d in source_chunks(path,cols):
+        n+=len(d)
+        # Audit affected fields without silently substituting characters.
+        mask_any=np.zeros(len(d),dtype=bool)
+        for col in d:
+            mask=d[col].str.contains(r"[^\x00-\x7f]",regex=True,na=False).to_numpy()
+            nonascii[col]+=int(mask.sum());mask_any|=mask
+        nonascii_rows+=int(mask_any.sum())
+        types.update(d.interaction.replace("","MISSING"))
+        if "source" in d:databases.update(d["source"].replace("","MISSING"))
+        # Species identities require ASCII original bytes; do not casefold
+        # a non-ASCII name into a coincidentally matching strict binomial.
+        for name in ("bee","plant"):
+            d[name]=d[name].where(d[name].str.fullmatch(r"[\x00-\x7f]*")).map(species)
+        d["bee_family"]=d.bee_family.str.casefold().str.strip()
         d=d[d.bee.notna()&d.plant.notna()&d.bee_family.isin(FAMILIES)].copy()
         bees.update(d.bee);plants.update(d.plant)
         for c in ("latitude","longitude"):d[c]=pd.to_numeric(d[c],errors="coerce")
@@ -121,9 +143,9 @@ def read_global(path,cols,panel_names,tree,codes,native):
         for scale in (500000,1000000):
             d["x"+str(scale)]=np.floor(x/scale).astype(int);d["y"+str(scale)]=np.floor(y/scale).astype(int)
         chunks.append(d[["bee","plant","bee_family","region","direct","reference","source","reference_doi","source_doi","x500000","y500000","x1000000","y1000000"]])
-    if n!=981982:raise ValueError("published original source record count drift "+str(n))
+    if n!=expected_rows:raise ValueError("published original source record count drift "+str(n))
     out=pd.concat(chunks,ignore_index=True).drop_duplicates() if chunks else pd.DataFrame()
-    return out,{"source_rows":n,"strict_bee_species":len(bees),"strict_plant_species":len(plants),"coordinate_valid_rows":geo,"trait_matched_coordinate_rows":match,"native_TDWG3_matched_rows":native_n,"interaction_type_counts":dict(types),"database_counts":dict(databases),"native_matched_interaction_types":dict(native_types),"native_direct_interaction_types":dict(direct_types)}
+    return out,{"source_rows":n,"strict_bee_species":len(bees),"strict_plant_species":len(plants),"coordinate_valid_rows":geo,"trait_matched_coordinate_rows":match,"native_TDWG3_matched_rows":native_n,"interaction_type_counts":dict(types),"database_counts":dict(databases),"native_matched_interaction_types":dict(native_types),"native_direct_interaction_types":dict(direct_types),"source_codec_byte_preserving":SOURCE_CODEC,"nonascii_original_byte_rows":nonascii_rows,"nonascii_original_byte_counts_by_field":dict(nonascii)}
 def profile(host,pool,family,states,k):
     # Match host plant family composition exactly; the comparison pool is
     # other recorded plants, NOT an independently measured available flora.
@@ -202,7 +224,7 @@ def run(path,author,archives,wcvp,tdwg,outdir):
     headers,cols=columns(path)
     outdir.mkdir(parents=True,exist_ok=True)
     # Publish actual schema even if no safe semantic mapping.
-    receipt={"original_md5":MD5,"source_sha256":source_sha,"headers":headers,"exact_header_mapping":cols}
+    receipt={"original_md5":MD5,"source_sha256":source_sha,"headers":headers,"exact_header_mapping":cols,"source_codec_byte_preserving":SOURCE_CODEC,"provenance_not_language_decoded":True}
     (outdir/"stage125_original_schema.json").write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n")
     required={"bee","plant","bee_family","longitude","latitude","interaction","source","reference","reference_doi","source_doi"}
     if not required<=set(cols):raise ValueError("source schema needs review; no inferred columns")
@@ -222,6 +244,15 @@ def run(path,author,archives,wcvp,tdwg,outdir):
     # CC BY 4.0 original Noori et al. DOI 10.5281/zenodo.18303036.
     data.to_csv(outdir/"stage125_native_trait_matched_edge_checkpoint.csv.gz",index=False,compression={"method":"gzip","mtime":0})
     (outdir/"stage125_source_match_checkpoint.json").write_text(json.dumps({"source":receipt,"global_source_audit":raw,"trait_panels":{k:len(v) for k,v in panels.items()},"WCVP_source_audit":meta,"source_geo_audit":geo_audit,"no_portfolio_results_yet":True},indent=2,sort_keys=True)+"\n")
+    # Save exact feature map and family conditioning with the grid-edge
+    # checkpoint so later steps never have to redownload the source.
+    state_rows=[]
+    for label,t in panels.items():
+        st={v:i for i,v in enumerate(sorted(set(t.state)))}
+        for sp,v in zip(t.species,t.state):
+            if sp in family:
+                state_rows.append({"panel":label,"plant":sp,"state":st[v],"state_label":json.dumps(v),"family":family[sp],"global_state_count":len(st)})
+    pd.DataFrame(state_rows).to_csv(outdir/"stage125_trait_state_checkpoint.csv",index=False)
     result={"doi":"10.5281/zenodo.18303036","source":receipt,"global_source_audit":raw,"WCVP_source_audit":meta,"source_geo_audit":geo_audit,"trait_bins_outcome_blind":cut,"panels":{},"native_range_not_local_availability":True,"direct_types_only_vs_all_associations_separate":True,"prior_37_floral_outcome_rows_not_joined":True,"no_cognitive_or_causal_adaptation_claim":True}
     allrows=[]
     for label,t in panels.items():
