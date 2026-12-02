@@ -63,12 +63,17 @@ def morphology_states(m):
     return m,cuts
 
 def traits(author,archives):
-    raw=members(author)
-    if any(hashlib.sha256(raw[k]).hexdigest()!=HASHES[k] for k in HASHES):raise ValueError("original morphology SHA drift")
-    m,_=read_table(raw["morphology"],"morphology")
-    # Fit bins on all source morphology traits, without interaction outcomes.
-    # Author tube scale kept separate from NHM cm.
-    m,cuts=morphology_states(m)
+    panels={};cuts_out={}
+    # Source panels are separable. A transient failure at Europe PMC must
+    # not prevent processing the pinned NHM and global association sources.
+    if author is not None:
+        raw=members(author)
+        if any(hashlib.sha256(raw[k]).hexdigest()!=HASHES[k] for k in HASHES):
+            raise ValueError("original morphology SHA drift")
+        m,_=read_table(raw["morphology"],"morphology")
+        m,cuts=morphology_states(m)
+        panels["author_morphology"]=m[["species","state"]]
+        cuts_out["author_log1p_tube_cuts"]=cuts.tolist()
     t=read(archives,14313209081);t["species"]=t.taxon.map(species)
     t=t.dropna(subset=["species"]).copy()
     t["tube_min"]=t["corolla tube min. length [cm]"].map(num)
@@ -79,7 +84,9 @@ def traits(author,archives):
     if t.empty:raise ValueError("no complete original NHM tube/hue rows")
     cuts2=np.unique(np.quantile(t.tube_max,[.25,.5,.75]))
     t["state"]=list(zip(np.digitize(t.tube_max,cuts2),t.hue))
-    return {"author_morphology":m[["species","state"]],"NHM_tube_hue":t[["species","state"]]},{"author_log1p_tube_cuts":cuts.tolist(),"NHM_cm_tube_cuts":cuts2.tolist()}
+    panels["NHM_tube_hue"]=t[["species","state"]]
+    cuts_out["NHM_cm_tube_cuts"]=cuts2.tolist()
+    return panels,cuts_out
 def locate(df,tree,codes):
     pts=shapely.points(df.longitude.to_numpy(),df.latitude.to_numpy())
     hits=tree.query(pts,predicate="within")
@@ -97,10 +104,11 @@ def locate(df,tree,codes):
 SOURCE_CODEC="latin-1"
 def source_chunks(path,cols,chunksize=100000):
     mapper={v:k for k,v in cols.items()}
-    for raw in pd.read_csv(path,usecols=list(mapper),chunksize=chunksize,
-                           dtype=str,low_memory=False,encoding=SOURCE_CODEC,
-                           encoding_errors="strict",keep_default_na=False):
-        yield raw.rename(columns=mapper)
+    with pd.read_csv(path,usecols=list(mapper),chunksize=chunksize,
+                     dtype=str,low_memory=False,encoding=SOURCE_CODEC,
+                     encoding_errors="strict",keep_default_na=False) as reader:
+        for raw in reader:
+            yield raw.rename(columns=mapper)
 
 def read_global(path,cols,panel_names,tree,codes,native,expected_rows=981982):
     chunks=[];n=0;types=Counter();bees=set();plants=set();geo=0;match=0;native_n=0
@@ -248,7 +256,7 @@ def run(path,author,archives,wcvp,tdwg,outdir):
     # with database and citation provenance only, no raw records or coordinates.
     # CC BY 4.0 original Noori et al. DOI 10.5281/zenodo.18303036.
     data.to_csv(outdir/"stage125_native_trait_matched_edge_checkpoint.csv.gz",index=False,compression={"method":"gzip","mtime":0})
-    (outdir/"stage125_source_match_checkpoint.json").write_text(json.dumps({"source":receipt,"global_source_audit":raw,"trait_panels":{k:len(v) for k,v in panels.items()},"WCVP_source_audit":meta,"source_geo_audit":geo_audit,"no_portfolio_results_yet":True},indent=2,sort_keys=True)+"\n")
+    (outdir/"stage125_source_match_checkpoint.json").write_text(json.dumps({"source":receipt,"global_source_audit":raw,"trait_panels":{k:len(v) for k,v in panels.items()},"WCVP_source_audit":meta,"source_geo_audit":geo_audit,"no_portfolio_results_yet":True,"author_morphology_status":"loaded" if author is not None else "not_retrieved"},indent=2,sort_keys=True)+"\n")
     # Save exact feature map and family conditioning with the grid-edge
     # checkpoint so later steps never have to redownload the source.
     state_rows=[]
@@ -258,7 +266,7 @@ def run(path,author,archives,wcvp,tdwg,outdir):
             if sp in family:
                 state_rows.append({"panel":label,"plant":sp,"state":st[v],"state_label":json.dumps(v),"family":family[sp],"global_state_count":len(st)})
     pd.DataFrame(state_rows).to_csv(outdir/"stage125_trait_state_checkpoint.csv",index=False)
-    result={"doi":"10.5281/zenodo.18303036","source":receipt,"global_source_audit":raw,"WCVP_source_audit":meta,"source_geo_audit":geo_audit,"trait_bins_outcome_blind":cut,"panels":{},"native_range_not_local_availability":True,"direct_types_only_vs_all_associations_separate":True,"prior_37_floral_outcome_rows_not_joined":True,"no_cognitive_or_causal_adaptation_claim":True}
+    result={"doi":"10.5281/zenodo.18303036","source":receipt,"global_source_audit":raw,"WCVP_source_audit":meta,"source_geo_audit":geo_audit,"trait_bins_outcome_blind":cut,"author_morphology_status":"loaded" if author is not None else "not_retrieved","scope_complete":author is not None,"panels":{},"native_range_not_local_availability":True,"direct_types_only_vs_all_associations_separate":True,"prior_37_floral_outcome_rows_not_joined":True,"no_cognitive_or_causal_adaptation_claim":True}
     allrows=[]
     for label,t in panels.items():
         st={v:i for i,v in enumerate(sorted(set(t.state)))}
@@ -278,5 +286,6 @@ def run(path,author,archives,wcvp,tdwg,outdir):
     print("STAGE125_GLOBAL_RECEIVER_PORTFOLIOS",json.dumps(result,sort_keys=True,allow_nan=False))
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    for k in ("source","author","archives","wcvp","tdwg","outdir"):p.add_argument("--"+k,required=True,type=Path)
+    for k in ("source","archives","wcvp","tdwg","outdir"):p.add_argument("--"+k,required=True,type=Path)
+    p.add_argument("--author",type=Path,help="Optional exact original author appendix ZIP; if omitted run only NHM panel")
     a=p.parse_args();run(a.source,a.author,a.archives,a.wcvp,a.tdwg,a.outdir)
