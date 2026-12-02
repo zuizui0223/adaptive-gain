@@ -225,9 +225,9 @@ def aride(m,e,t,out):
     for sheet in book.sheet_names:
         d=pd.read_excel(book,sheet_name=sheet,dtype=str);d.columns=[normhead(c) for c in d.columns]
         out.setdefault("diameter_schema",[]).append({"sheet":sheet,"rows":len(d),"columns":list(d.columns)})
-        if {"plant_species","flower_size_quant_cm","flower_size_cat"}<=set(d):cand.append(d)
+        if {"plant_species","flower_size_quant_diameter_cm","flower_size_cat"}<=set(d):cand.append(d)
     if len(cand)!=1:raise ValueError("documented diameter table not uniquely resolved")
-    d=cand[0];v=pd.to_numeric(d.flower_size_quant_cm,errors="coerce")
+    d=cand[0];v=pd.to_numeric(d.flower_size_quant_diameter_cm,errors="coerce")
     out["diameter_positive_species"]=int(d.plant_species.map(name)[v.gt(0)&np.isfinite(v)].nunique())
     out["diameter_not_tube_length"]=True
     out["overlap_risk"],out["trait_and_transfer_support"]=overlap_and_support("aride",pd.DataFrame(rows,columns=["plant","bee","unit","family","positive"]),e,t)
