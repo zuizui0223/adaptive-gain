@@ -116,25 +116,31 @@ def heathland(m):
     d=csv_table(m["Brett_et_al_2026b_plant_pollinator_network_data.csv"])
     req={"site_name","land_type","bee_type","site_block","plot","period","date","survey_repeat","plant_sp","insect_sp","insect_order","insect_family","freq_observed"}
     assert req<=set(d)
-    assert set(d.period.str.strip().str.casefold())=={"before","during"}
-    dt=pd.to_datetime(d.date,dayfirst=True,errors="coerce")
+    assert set(d.period.str.strip().str.casefold())=={"pre","during"}, "observed period codes drift"
+    # Publisher README identifies these as prior/during hive introductions;
+    # actual verified files use pre/during, not the prose label before.
+    d["period"]=d.period.str.strip().str.casefold().replace({"pre":"before"})
+    dt=pd.to_datetime(d.date,format="%d/%m/%Y",errors="coerce")
     # The public README fixes 2022 as collection year. Fail on ambiguity.
     assert dt.notna().all() and set(dt.dt.year)=={2022}
     pos=pd.to_numeric(d.freq_observed,errors="coerce")
     p,pb=canon_names(d,"plant_sp");b,bb=canon_names(d,"insect_sp")
-    f=d.insect_family.str.strip().str.casefold()
+    f=d.insect_family.str.strip().str.casefold().replace({"na":"","n/a":""})
     # Preserve native original fields. Before introduced hives primary;
     # retain all plots within site but never mix before/during treatments.
     q=pd.DataFrame({"plant":p,"bee":b,"unit":list(zip(d.site_name,d.period.str.strip().str.casefold())),
-        "family":f,"positive":pos.gt(0)&np.isfinite(pos)&d.insect_order.str.strip().str.casefold().eq("hymenoptera")&f.isin(FAMILIES)})
+        "family":f,"positive":pos.gt(0)&np.isfinite(pos)&d.insect_order.str.strip().str.casefold().eq("hymenoptera")&(f.isin(FAMILIES)|f.eq(""))})
     q=q[d.period.str.strip().str.casefold().eq("before")].copy()
     ph=csv_table(m["Brett_et_al_2026b_flowering_phenology_data.csv"])
     pol=csv_table(m["Brett_et_al_2026b_bee_pollen_data.csv"])
     assert {"site_name","plot","period","date","survey_repeat","species","freq"}<=set(ph)
     assert {"site_name","plot","period","date_collected","plant_sp","insect_sp","insect_ITD_mm"}<=set(pol)
+    for table in (ph,pol):
+        assert set(table.period.str.strip().str.casefold())=={"pre","during"}
+        table["period"]=table.period.str.strip().str.casefold().replace({"pre":"before"})
     # Counts of exact contemporaneous floral census keys; not proof of
     # complete availability; no join of pooled site visits to individuals.
-    v=d[d.period.str.strip().str.casefold().eq("before")].copy()
+    v=d[d.period.str.strip().str.casefold().eq("before") & pd.to_numeric(d.freq_observed,errors="coerce").gt(0)].copy()
     v["p"]=v.plant_sp.map(name);ph["p"]=ph.species.map(name)
     def keys(x):
         x=x[x.p.notna()]
@@ -146,6 +152,8 @@ def heathland(m):
            "canonical_plant_collision_labels":pb,"canonical_bee_collision_labels":bb,"original_units":int(q.unit.nunique()),
            "positive_before_visit_plant_census_keys":len(a),"exact_positive_census_key_overlap":len(a&w),
            "measured_positive_ITD_exact_species":int(u[itd.gt(0)&np.isfinite(itd)].nunique()),
+           "missing_family_hymenoptera_rows":int((d.insect_order.str.strip().str.casefold().eq("hymenoptera")&f.eq("")).sum()),
+           "missing_family_resolved_only_by_exact_unambiguous_parent_bee_map":True,
            "unit_definition":"original site × before-hive introduction period; 2022"}
     return q,audit
 def aride(m):
@@ -165,11 +173,11 @@ def aride(m):
             rows.append({"plant":p.iloc[i],"bee":bees[j],"unit":f,"family":"","positive":True})
         audit[f]={"table":schema(d),"positive_matrix_cells":len(ii),"plant_name_collisions":pc,"visitor_name_collisions":len(dup)}
     sz=pd.read_excel(io.BytesIO(m["Corolla_size.xlsx"]),engine="openpyxl",dtype=str)
-    assert {"plant_species","flower_size_quant_cm","flower_size_cat"}<=set(sz)
-    s=sz.plant_species.map(name);v=pd.to_numeric(sz.flower_size_quant_cm,errors="coerce")
+    assert {"plant_species","flower_size_quant (diameter cm)","flower_size_cat"}<=set(sz)
+    s=sz.plant_species.map(name);v=pd.to_numeric(sz["flower_size_quant (diameter cm)"],errors="coerce")
     audit["corolla_size"]={"table":schema(sz),"exact_positive_diameter_species":int(s[v.gt(0)&np.isfinite(v)].nunique()),
         "diameter_not_corolla_tube_length":True}
-    return pd.DataFrame(rows),{"tables":audit,"unit_definition":"three original monthly matrices, October–December 2016"}
+    return pd.DataFrame(rows,columns=["plant","bee","unit","family","positive"]),{"tables":audit,"visitor_columns_are_abbreviated_no_mapping_assumed":True,"unit_definition":"three original monthly matrices, October–December 2016"}
 def load_parent(path):
     raw=path.read_bytes();assert sha(raw)==SHA
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
