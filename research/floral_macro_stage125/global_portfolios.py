@@ -52,6 +52,11 @@ def columns(path):
         # fields exist, fail rather than guessing which identifies records.
         if len(hits)==1:result[label]=hits[0]
     return h,result
+def state_label(v):
+    # Quartile indices originate in np.digitize (numpy.int64), which
+    # the Python JSON encoder cannot serialize. Preserve exact states.
+    return json.dumps(tuple(int(x) if isinstance(x,np.integer) else x for x in v))
+
 def morphology_states(m):
     m=m.dropna(subset=["tube","shape","symmetry"]).copy()
     if m.empty:raise ValueError("no complete original morphology rows")
@@ -264,7 +269,7 @@ def run(path,author,archives,wcvp,tdwg,outdir):
         st={v:i for i,v in enumerate(sorted(set(t.state)))}
         for sp,v in zip(t.species,t.state):
             if sp in family:
-                state_rows.append({"panel":label,"plant":sp,"state":st[v],"state_label":json.dumps(v),"family":family[sp],"global_state_count":len(st)})
+                state_rows.append({"panel":label,"plant":sp,"state":st[v],"state_label":state_label(v),"family":family[sp],"global_state_count":len(st)})
     pd.DataFrame(state_rows).to_csv(outdir/"stage125_trait_state_checkpoint.csv",index=False)
     result={"doi":"10.5281/zenodo.18303036","source":receipt,"global_source_audit":raw,"WCVP_source_audit":meta,"source_geo_audit":geo_audit,"trait_bins_outcome_blind":cut,"author_morphology_status":"loaded" if author is not None else "not_retrieved","scope_complete":author is not None,"panels":{},"native_range_not_local_availability":True,"direct_types_only_vs_all_associations_separate":True,"prior_37_floral_outcome_rows_not_joined":True,"no_cognitive_or_causal_adaptation_claim":True}
     allrows=[]

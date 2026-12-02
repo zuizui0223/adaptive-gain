@@ -1,4 +1,6 @@
 import unittest
+import json
+from global_portfolios import state_label
 import numpy as np,pandas as pd
 from global_portfolios import profile,pair_test,supported,morphology_states,columns,source_chunks,read_global
 class TestPortfolios(unittest.TestCase):
@@ -73,4 +75,7 @@ class TestPortfolios(unittest.TestCase):
             self.assertEqual(a["native_TDWG3_matched_rows"],2)
             self.assertTrue(z.direct.all())
             self.assertEqual(z.reference.nunique(),2)
+    def test_serializable_native_numpy_trait_state(self):
+        v=(np.int64(2),"bell","radial")
+        self.assertEqual(json.loads(state_label(v)),[2,"bell","radial"])
 if __name__=="__main__":unittest.main()
