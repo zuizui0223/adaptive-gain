@@ -34,7 +34,7 @@ def matched(m,edges):
     v['bee'],nb=canon_names(v,'insect_sp');f=v.insect_family.str.strip().str.casefold().replace({'na':'','n/a':''})
     fm=exact_family_map(edges);v['family']=v.bee.map(fm)
     v['count']=pd.to_numeric(v.freq_observed,errors='coerce')
-    use=v.insect_order.str.strip().str.casefold().eq('hymenoptera')&v.family.isin(FAMILIES)&(f.eq('')|f.eq(v.family))&v.count.gt(0)&np.isfinite(v['count'])
+    use=v.insect_order.str.strip().str.casefold().eq('hymenoptera')&v.family.isin(FAMILIES)&(f.eq('')|f.eq(v.family))&v['count'].gt(0)&np.isfinite(v['count'])
     v=v[use&v.plant.notna()].copy()
     a['abundance']=pd.to_numeric(a.freq,errors='coerce');a=a[a.plant.notna()&a.abundance.gt(0)&np.isfinite(a.abundance)]
     av=a.groupby(KEY+['plant'],as_index=False).abundance.sum()
