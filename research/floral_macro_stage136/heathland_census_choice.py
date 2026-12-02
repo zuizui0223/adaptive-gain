@@ -99,10 +99,10 @@ def evaluate(q,audit):
     for site in sorted({z['site'] for z in q}):
         tr=[z for z in q if z['site']!=site];te=[z for z in q if z['site']==site];assert not set(x['site'] for x in tr)&set(x['site'] for x in te)
         tax=fit_model(tr,0);full=fit_model(tr,1);n=sum(z['y'].sum() for z in te)
-        l=[sum(loss(z,model,i) for z in te)/n for model,i in [(None,0),(tax,0),(full,1)]]
+        l=[float(sum(loss(z,model,i) for z in te)/n) for model,i in [(None,0),(tax,0),(full,1)]]
         rows.append({'visits':float(n),'availability':l[0],'taxonomy':l[1],'traits':l[2],'trait_increment':l[1]-l[2],'tax_increment':l[0]-l[1]})
     # Equal site summaries, not iid visit inference or independent studies.
-    return {**audit,'support_gates':gates,'status':'exploratory_site_holdout','equal_site_means':{k:float(np.mean([r[k] for r in rows])) for k in ('availability','taxonomy','traits','trait_increment','tax_increment')},'positive_trait_sites':sum(r['trait_increment']>1e-12 for r in rows),'site_results_anonymous':rows}
+    return {**audit,'support_gates':gates,'status':'exploratory_site_holdout','equal_site_means':{k:float(np.mean([r[k] for r in rows])) for k in ('availability','taxonomy','traits','trait_increment','tax_increment')},'positive_trait_sites':int(sum(r['trait_increment']>1e-12 for r in rows)),'site_results_anonymous':rows}
 def self_test():
     q=[]
     for s in range(11):
