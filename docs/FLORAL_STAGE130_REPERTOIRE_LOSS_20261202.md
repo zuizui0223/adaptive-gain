@@ -20,3 +20,20 @@ Original source bytes and all four panels computed locally with the same metric 
 All four panels: observed initial and surviving absolute class richness lower, proportion retained higher, but the small apparent advantage disappears in the matched-breadth comparison (negative deltas in all four). The author 500 km no-partner probability .086394, exactly fixed by k; primary fraction .619365 vs .616758; matched .614501 vs .615087 on the 644-row subset. Excluding Lanuza and iNaturalist, author 500 km 12 cells/5 sources, delta -.000401. ALL panels fail source gate. This is a descriptive breadth/retention distinction in selected incomplete source carriers, not an established macroecological tradeoff or causal filtering mechanism. Conditional all-state retention refers to exact source state labels, not real sensory discriminability. Preserve results, no manuscript edit or automatic merge.
 
 Reproduction workflow defaults to the exact joint checkpoint. Explicit workflow_dispatch accepts a verified Stage129 artifact ID AND ZIP SHA256 for the expanded single-trait carriers; checks source identity and parent edge replay receipts, records complete versus partial source scope. No automatic unverified artifact choice, no transfer of own flora. Expanded numerical results pending the completed Stage129 checkpoint, not claimed here.
+
+## Stage129 verified completed; initial expanded loss panels computed
+
+Stage129 Actions 46843847985 SUCCESS, expanded artifact 15585893260, independently downloaded ZIP SHA256 b7ad878b64bf24f569acb77469fe3f69935aff28b727ee1b980262774b5fa3d7; result artifact 15585812082 reported SHA256 ce21689c3784bf3165f9e7fcd6a793db2f0ca2043f0c2105ee726d44d7156995. Both original source panels loaded; exact parent joint edge replays 4568 and 16111. Native rows 176434, raw direct-type rows 85105, provenance-deduplicated all-type checkpoint 126659. Direct trait plants/bees/TDWG: hue 670/857/133, tube 1023/1096/144, shape 973/1136/148, symmetry 984/1132/148. Pooled 500km receiver contrast n=12/35/38/38, equal-genus deltas -.00188155/.02766058/-.00044488/.00052854, respectively. Tube 1000km n40 delta .02764878; within-genus two-sided tails .309/.203 at two scales. All source-disjoint panels fail >=10 source labels. Shape/symmetry label nulls insufficient movable support; not biological nulls. No support for lineage-independent macro conservation.
+
+Ran the same Stage130 metric and draw core locally on the newly downloaded expanded checkpoint, validating source SHA and scope. Six of eight panels completed before the local execution timeout; symmetry not yet computed. Each row is a different single-trait carrier cohort, not a paired cross-trait effect.
+
+| Trait / grid | source-cells | sources | unique bees | degree>=3 records | initial classes delta | retained classes delta | retained fraction delta | matched-J records | matched-J fraction delta |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| hue 500km | 46 | 7 | 187 | 450 | -.052246 | -.017520 | +.003468 | 401 | +.000384 |
+| hue 1000km | 35 | 7 | 206 | 424 | -.041163 | -.015092 | +.004057 | 379 | +.001068 |
+| tube 500km | 62 | 7 | 342 | 1012 | -.010750 | -.014529 | +.000529 | 924 | -.000803 |
+| tube 1000km | 44 | 8 | 362 | 894 | +.000701 | -.018418 | -.008113 | 829 | -.006927 |
+| shape 500km | 79 | 9 | 379 | 1239 | -.086680 | -.041536 | +.010093 | 1060 | -.001060 |
+| shape 1000km | 51 | 9 | 414 | 1082 | -.093757 | -.045818 | +.010177 | 914 | -.001652 |
+
+All six completed expanded panels fail >=10 literal source labels. Absolute retained class counts were lower in every completed panel, while percentage retention was higher in five of six; same-J gains are tiny for hue and nonpositive for tube/shape. Not a robust biological tradeoff or evidence of actual substitution. Added pinned expanded-source job on PR209, including symmetry and full reproducibility. Preserve all insufficient-support results; no new manuscript claim or main changes. No change to data or degree gates.
