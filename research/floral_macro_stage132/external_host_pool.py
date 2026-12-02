@@ -145,8 +145,8 @@ def panel(e,p,native,prior_n,prior_r,remove_achromatic=False):
          "common_support":{}}
     keys=["native_R","external_candidate_R","external_genus_matched_R","common_recorded_R","all_recorded_R","total_gap","external_candidate_gap","local_genus_composition_gap","within_genus_record_gap","local_only_species_inclusion_gap"]
     for mode in MODES:
-        w=s[s.mode.eq(mode)] if len(s) else s
-        v=q[q.mode.eq(mode)] if len(q) else q
+        w=s[s["mode"].eq(mode)] if len(s) else s
+        v=q[q["mode"].eq(mode)] if len(q) else q
         out["common_support"][mode]={"original_regions":len(w),"median_fraction_external_record":float(w.common_fraction.median()) if len(w) else None,
             **aggregate(v,keys)}
     if len(h):
