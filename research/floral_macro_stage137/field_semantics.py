@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np,pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"floral_macro_stage136"))
-from source_admission import dryad,fetch,name,canon_names,load_parent,overlap_and_support,FAMILIES,PANELS,sha
+from source_admission import dryad,fetch,name,canon_names,load_parent,overlap_and_support,exact_family_map,FAMILIES,PANELS,sha
 sys.path.insert(0,str(ROOT/"floral_macro_stage135"))
 from receiver_transfer import Design,graph
 PINS={
@@ -46,7 +46,10 @@ def table(raw,required=None):
     if txt is None:raise ValueError("unresolved encoding")
     options=[]
     for sep in (",",";","\t"):
-        rr=list(csv.reader(io.StringIO(txt),delimiter=sep,strict=True))
+        try:
+            rr=list(csv.reader(io.StringIO(txt),delimiter=sep,strict=True))
+        except csv.Error:
+            continue  # Invalid alternative delimiter, not a failure of other candidates.
         rr=[v for v in rr if any(x.strip() for x in v)]
         if len(rr)<2 or len(rr[0])<2 or any(len(v)!=len(rr[0]) for v in rr):continue
         h=[normhead(x) for x in rr[0]]
@@ -83,6 +86,9 @@ def harmonize_event(d):
     d=d.copy()
     for k in ("site_name","plot","period","survey_repeat"):
         d[k]=d[k].astype(str).str.strip().str.casefold()
+    # Verified raw Stage137 before-period label is "pre"; publisher README
+    # defines the before-hive and during-hive periods. Explicit alias only.
+    d["period"]=d.period.replace({"pre":"before"})
     d["date_key"]=dates(d.date).dt.strftime("%Y-%m-%d")
     ok=d[EVENT].notna().all(axis=1)&~d[EVENT].isin(MISSING).any(axis=1)&d.period.isin(["before","during"])
     return d,ok
@@ -146,7 +152,21 @@ def heathland(m,e,t,out):
     v["plant"],pb=canon_names(v,"plant_sp");v["bee"],bb=canon_names(v,"insect_sp");c["plant"],cb=canon_names(c,"species")
     v["family"]=v.insect_family.str.strip().str.casefold();v["nvis"]=pd.to_numeric(v.freq_observed,errors="coerce")
     c["freq"]=pd.to_numeric(c.freq,errors="coerce")
-    vv=v[ok&v.period.eq("before")&v.plant.notna()&v.bee.notna()&v.family.isin(FAMILIES)&v.insect_order.str.strip().str.casefold().eq("hymenoptera")&v.nvis.gt(0)&np.isfinite(v.nvis)].copy()
+    eligible=ok&v.period.eq("before")&v.plant.notna()&v.bee.notna()&v.insect_order.str.strip().str.casefold().eq("hymenoptera")&v.nvis.gt(0)&np.isfinite(v.nvis)
+    hv=v[eligible].copy()
+    out["before_hymenoptera_family_labels"]=safe_freq(hv.family)
+    # Preserve the source-family-only result. A separate sensitivity uses
+    # exact independently source-labelled parent bee species only when the
+    # source family is missing. An explicit conflicting family is never fixed.
+    fm=exact_family_map(e)
+    vv=hv[hv.family.isin(FAMILIES)].copy()
+    fallback=hv[hv.family.isin(MISSING)&hv.bee.map(fm).notna()].copy()
+    fallback["family"]=fallback.bee.map(fm)
+    conflicts=set(hv.loc[~hv.family.isin(MISSING)&hv.bee.map(fm).notna()&hv.family.ne(hv.bee.map(fm)),"bee"])
+    vv=vv[~vv.bee.isin(conflicts)].copy()
+    fallback=fallback[~fallback.bee.isin(conflicts)].copy()
+    out["parent_family_sensitivity_admission"]={"hymenoptera_before_exact_rows":len(hv),"source_missing_family_exact_parent_bee_rows":len(fallback),"explicit_family_conflict_species":len(conflicts)}
+    
     cc=c[ck&c.period.eq("before")&c.plant.notna()&c.freq.gt(0)&np.isfinite(c.freq)].copy()
     # Quarantine source family conflicts; no imputed taxon IDs.
     z=vv.groupby("bee").family.nunique()
@@ -172,6 +192,17 @@ def heathland(m,e,t,out):
     out["census_conditioned_descriptive"]=native_flower_counts(vv,cc,t)
     q=vv.assign(unit=list(zip(vv.site_name,vv.period)),positive=True)
     out["overlap_risk"],out["trait_and_transfer_support"]=overlap_and_support("heathland",q,e,t)
+    sensitivity=pd.concat([vv,fallback],ignore_index=True)
+    z=sensitivity.groupby("bee").family.nunique()
+    sensitivity=sensitivity[~sensitivity.bee.isin(z[z>1].index)].copy()
+    se=eventset(sensitivity);sk=set(sensitivity[EVENT+["plant"]].itertuples(index=False,name=None))
+    out["parent_family_sensitivity"]={"admitted_visit_rows":len(sensitivity),
+         "exact_bee_species":int(sensitivity.bee.nunique()),"exact_plant_species":int(sensitivity.plant.nunique()),
+         "visit_events":len(se),"same_day_events":len(se&ce),"visit_event_plant_keys":len(sk),
+         "same_day_positive_census_keys":len(sk&cv),
+         "census_conditioned_descriptive":native_flower_counts(sensitivity,cc,t)}
+    q=sensitivity.assign(unit=list(zip(sensitivity.site_name,sensitivity.period)),positive=True)
+    out["parent_family_sensitivity"]["overlap_risk"],out["parent_family_sensitivity"]["trait_and_transfer_support"]=overlap_and_support("heathland",q,e,t)
 
 def aride(m,e,t,out):
     rows=[];audit={}
@@ -298,6 +329,10 @@ def self_test():
     assert oregon_host("near: Ericameria nauseosa") is None and oregon_host("foraging on: Ericameria sp.") is None
     assert dates(pd.Series(["2022-05-31","31/05/2022","31/05/22","bad"])).notna().sum()==3
     d,a=table(b"site name;date\ns;2022-05-31\n",["site_name","date"]);assert len(d)==1
+    d,a=table(b'"","bee one","bee two"\n"plant one",0.1,NA\n')
+    assert d.shape==(1,3)
+    e,ok=harmonize_event(pd.DataFrame({"site_name":["s"],"plot":["a"],"period":["pre"],"survey_repeat":["1"],"date":["31/05/2022"]}))
+    assert ok.iloc[0] and e.period.iloc[0]=="before"
     print("STAGE137_SELF_TEST_PASS",flush=True)
 def main():
     p=argparse.ArgumentParser();p.add_argument("--source",choices=["heathland","aride","oregon"],required=True)
