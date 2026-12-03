@@ -17,7 +17,7 @@ def name(s):
     s=" ".join(str(s).casefold().split())
     return s if re.fullmatch(r"[a-z][a-z-]+ [a-z][a-z-]+",s) else None
 def read(b):
-    for enc in ("utf-8-sig","cp1252"):
+    for enc in ("utf-8-sig","cp1252","latin-1"):
         try:return pd.read_csv(io.StringIO(b.decode(enc)),dtype=str,keep_default_na=False,low_memory=False),enc
         except UnicodeDecodeError:continue
     raise ValueError("encoding")
@@ -27,7 +27,7 @@ def run(raw,k):
     d,enc=read(raw)
     required={"acceptedNameUsage","acceptedNameUsageID","traitName","measurementType","measurementTypeID","measurementValue","measurementUnit","measurementMethod","recordLevel","valueSummary","sex","lifeStage","associatedReferences","associatedReferencesID"}
     assert required<=set(d),sorted(set(required)-set(d))
-    d["sp"]=d.acceptedNameUsage.map(name)
+    d["sp"]=d.acceptedNameUsage.where(d.acceptedNameUsage.str.fullmatch(r"[\x00-\x7f]*")).map(name)
     d["val"]=pd.to_numeric(d.measurementValue,errors="coerce")
     d["positive"]=d.val.gt(0)&np.isfinite(d.val)
     d["traitnorm"]=d.traitName.str.casefold().str.strip()
@@ -40,7 +40,7 @@ def run(raw,k):
     q=q[~q.sp.isin(q.groupby("sp").Family.nunique().loc[lambda x:x>1].index)]
     # Broad lexical candidates for diagnostic ONLY. Neither a type word nor
     # coincident numeric value establishes a matching measurement protocol.
-    out={"source":{"version_doi":"10.5281/zenodo.13366989","member":"Sup Table 4 Morphological Dataset Revised.csv","md5":MD5,"sha256":hashlib.sha256(raw).hexdigest(),"rows":len(d),"encoding":enc,"columns":list(d),"exact_binomial_rows":int(d.sp.notna().sum()),"exact_binomial_species":int(d.sp.nunique()),"taxonomic_ids":int(d.acceptedNameUsageID.replace("",np.nan).nunique())},
+    out={"source":{"version_doi":"10.5281/zenodo.13366989","member":"Sup Table 4 Morphological Dataset Revised.csv","md5":MD5,"sha256":hashlib.sha256(raw).hexdigest(),"rows":len(d),"encoding":enc,"latin1_is_reversible_byte_mapping_not_language_claim":enc=="latin-1","nonascii_cells":{str(k):int(d[k].astype(str).str.contains(r"[^\x00-\x7f]",regex=True).sum()) for k in required},"columns":list(d),"exact_binomial_rows":int(d.sp.notna().sum()),"exact_binomial_species":int(d.sp.nunique()),"taxonomic_ids":int(d.acceptedNameUsageID.replace("",np.nan).nunique())},
       "trait_types":counts(d,["traitName","measurementType","measurementTypeID","measurementUnit"]),"keasar":{},"no_semantic_admission":True}
     for label,field,pat in [("itd","ITD",r"intertegular|(^|[^a-z])itd([^a-z]|$)"),("mouthpart","Proboscis.length",r"tongue|proboscis|glossa|prementum")]:
         t=d[d.measurementType.str.contains(pat,case=False,regex=True)|d.measurementTypeID.str.contains("HAO_0002606",regex=False) if label=="mouthpart" else d.measurementType.str.contains(pat,case=False,regex=True)].copy()
