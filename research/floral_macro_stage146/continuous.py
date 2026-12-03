@@ -12,8 +12,12 @@ from numba import njit
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"floral_macro_stage143"))
 from climate_analogs import sources,LAT,LON,WCVP
-sys.path.insert(0,str(ROOT/"floral_macro_stage145"))
-from coverage import read
+# Avoid shadowing the unrelated coverage package imported by numba.
+import importlib.util
+_spec=importlib.util.spec_from_file_location("stage145_floral_coverage",ROOT/"floral_macro_stage145"/"coverage.py")
+_parent=importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_parent)
+read=_parent.read
 NHM_SHA="efa944763aa5971f7642f063295436119c9cafae204325922e9979f3214d1d85"
 M=20;REPS=999;SEED=20261204;EPS=1e-12
 METRICS=("logmax","logmin","logmid","rank")
