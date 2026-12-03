@@ -26,6 +26,7 @@ def counts(q,cols):
 def run(raw,k):
     d,enc=read(raw)
     required={"acceptedNameUsage","acceptedNameUsageID","traitName","measurementType","measurementTypeID","measurementValue","measurementUnit","measurementMethod","recordLevel","valueSummary","sex","lifeStage","associatedReferences","associatedReferencesID"}
+    print("PRIMARY_RAW_SCHEMA",json.dumps({"columns":list(d.columns),"rows":len(d),"encoding":enc},ensure_ascii=True),flush=True)
     assert required<=set(d),sorted(set(required)-set(d))
     d["sp"]=d.acceptedNameUsage.where(d.acceptedNameUsage.str.fullmatch(r"[\x00-\x7f]*")).map(name)
     d["val"]=pd.to_numeric(d.measurementValue,errors="coerce")
