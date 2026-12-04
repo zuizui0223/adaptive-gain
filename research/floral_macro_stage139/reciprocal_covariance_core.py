@@ -368,6 +368,13 @@ def build(net,trait,geo,mp,allowed_studies=None,background=False):
     flow["tube_covered_event_rows"]=len(q)
     flow["tube_covered_plant_species"]=int(q.carrier.nunique())
     names,rank,G,F,mat=geo
+    # Exact restriction of a pairwise matrix to carriers appearing in the
+    # original admitted network. Margins still use all 318 regions. This
+    # avoids materializing several ~10k x 10k dense matrices for species
+    # that cannot enter any network pair; no selection by covariance.
+    present=set(q.carrier)
+    ix=np.array([i for i,s in enumerate(names) if s in present],dtype=int)
+    names=[names[i] for i in ix];rank=rank[ix];G=G[ix];F=F[ix];mat=mat[:,ix]
     index={s:i for i,s in enumerate(names)}
     qg=1-mat.mean(0);variable=(qg>EPS)&(qg<1-EPS)
     vix=np.flatnonzero(variable);_,_,gphi=complementarity(mat[:,vix])
