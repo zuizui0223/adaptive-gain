@@ -1,0 +1,99 @@
+{
+  "run": 47252970727,
+  "job": 144773103993,
+  "head": "a48ee6a528a2b5c5d388dd71e456dd76bd4f4e91",
+  "artifact_digest_reported": "6d5b49cf599b49bade8b65c82dfb4a7e6ff036e59c8ecb148b2f9cba0fbc0b78",
+  "result": {
+    "nhm_original_replay": {
+      "source": {
+        "schema": "stage68_authentic_NHM_plant_trait_NLP_TEXT_not_images_v1",
+        "source_dataset": "NaturalHistoryMuseum/plant-traits",
+        "source_repository_file": "output/raw/ocr-traits/combined.csv",
+        "source_Git_blob_sha1": "e1cfd2d5c518c2061ec91d1a9e8b64fc7ca69389",
+        "source_byte_sha256": "7548836b788ad5c9a3a6eaf382c05646ac2b0be73d889092228a3fba9dea5e0b",
+        "source_raw_bytes": 17279412,
+        "source_license": "CC-BY, attributed to Natural History Museum source repository",
+        "original_text_description_taxon_rows": 59369,
+        "distinct_literal_taxon_labels": 59369,
+        "duplicated_literal_taxon_labels": 0,
+        "simple_literal_binomial_rows_not_validated_species": 59369,
+        "visible_colour_any_of_three_organs_recorded": 31773,
+        "structure_any_of_five_text_fields_recorded": 13508,
+        "visible_colour_and_structure_recorded": 11105,
+        "per_field_nonempty_counts": {
+          "flower colour": 13315,
+          "petal colour": 8759,
+          "corolla colour": 14146,
+          "flower shape": 1124,
+          "flower symmetry": 146,
+          "flower orientation": 1548,
+          "corolla tube min. length [cm]": 11277,
+          "corolla tube max. length [cm]": 11276,
+          "pollination": 1,
+          "reward": 149,
+          "reproduction system": 1503
+        },
+        "unmeasured_UV_spatial_guide_negative_states": 0,
+        "native_site_pollinator_visits_extracted": 0,
+        "stage67_species_atlas_taxonomic_overlap_calculated": false,
+        "photo_input_or_derived_photo_colour": false,
+        "claim_global_colour_x_bee_effect": false,
+        "missing_field_is_unknown_not_negative": true,
+        "source_measurement_grain": "automated botanical description trait per source taxon label"
+      },
+      "compact_sha256": "b81ab96a2883e2b2e7f254a9e7ab62a34afaa0dfe62f0062d1677ba852dc686a",
+      "compact_exact_byte_replay": true,
+      "dataset_doi": "10.5519/p3dm31kc",
+      "public_portal_license": "Creative Commons Attribution (version not specified in portal)",
+      "raw_data_exported": false
+    },
+    "numeric_tube_species": 11252,
+    "original_state_replay": 10685,
+    "source_audit": {
+      "original_all_WCVP_name_rows": 1448984,
+      "strict_NHM_names_exact_WCVP_accepted": 23057,
+      "NHM_names_WCVP_accepted_ambiguous": 1,
+      "original_all_WCVP_distribution_rows": 1995338,
+      "matched_extinct_doubtful_unknown_or_missing_excluded": 582,
+      "regional_native_taxon_incidence": 200563,
+      "source_non_native_explicitly_introduced": 65831,
+      "global_TDWG3_regions_with_source_native_trait_taxa": 366,
+      "globally_unique_accepted_NHM_source_native_species": 23021
+    },
+    "parent_pairs": 3747,
+    "direct_checkpoint_unique_source_links": 21440,
+    "panels": {
+      "all_source_labels": {
+        "parent_pairs": 3747,
+        "eligible_target_links": 13838,
+        "sampled_target_links": 9378,
+        "matched_target_links": 126,
+        "pairs_with_min_units": 6,
+        "focal_units": 0,
+        "retained_pairs": 0,
+        "retained_target_link_rows": 0,
+        "distinct_focal_plants": 0,
+        "distinct_receivers": 0,
+        "distinct_donor_source_labels": 0,
+        "status": "insufficient_support",
+        "source_labels_not_independent_studies": true
+      },
+      "disjoint_source_labels": {
+        "parent_pairs": 3747,
+        "eligible_target_links": 2734,
+        "sampled_target_links": 1684,
+        "matched_target_links": 25,
+        "pairs_with_min_units": 1,
+        "focal_units": 0,
+        "retained_pairs": 0,
+        "retained_target_link_rows": 0,
+        "distinct_focal_plants": 0,
+        "distinct_receivers": 0,
+        "distinct_donor_source_labels": 0,
+        "status": "insufficient_support",
+        "source_labels_not_independent_studies": true
+      }
+    },
+    "no_effective_pollination_or_true_absence_claim": true
+  }
+}
