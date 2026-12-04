@@ -1,0 +1,123 @@
+{
+  "run": 47251847786,
+  "job": 144769313349,
+  "head": "ec9638b45d3ad159e624d0c098ea1e511e1c3a06",
+  "artifact_digest_reported": "204f66a0713ba929b3a27bee7c3f92ddafbfbb3f83836bf66dcf765146c40275",
+  "result": {
+    "expected_WCVP_SHA256": "d32ea2b3a85e489b14e83bcc9eae7274532e1d113753f7be290d4b2dfde573fa",
+    "public_records": {
+      "kew_v16": {
+        "sha256": "d32ea2b3a85e489b14e83bcc9eae7274532e1d113753f7be290d4b2dfde573fa",
+        "bytes": 88179649,
+        "members": {
+          "README_WCVP.xlsx": {
+            "bytes": 18112,
+            "sha256": "b4741be05ea3937b3604589602e1e24bcd3a0f558dcf8e06797eaa28b5207eaa"
+          },
+          "wcvp_distribution.csv": {
+            "bytes": 141657561,
+            "sha256": "b217edce02999f4cfd4a2921d63fb90c0045d5862d210a86b93af567c223e94a"
+          },
+          "wcvp_names.csv": {
+            "bytes": 300826661,
+            "sha256": "b77396d5b71b777ef188095f48c96702cb1aaf77bd70b9fceefa0a46a71275e6"
+          }
+        },
+        "exact_used_archive_match": true,
+        "status": "retrieved",
+        "url": "https://kew.iro.bl.uk/bitstreams/1ca7f4eb-3ae6-41b7-98ae-af55457af489/download"
+      },
+      "kew_sftp": {
+        "sha256": "d32ea2b3a85e489b14e83bcc9eae7274532e1d113753f7be290d4b2dfde573fa",
+        "bytes": 88179649,
+        "members": {
+          "README_WCVP.xlsx": {
+            "bytes": 18112,
+            "sha256": "b4741be05ea3937b3604589602e1e24bcd3a0f558dcf8e06797eaa28b5207eaa"
+          },
+          "wcvp_distribution.csv": {
+            "bytes": 141657561,
+            "sha256": "b217edce02999f4cfd4a2921d63fb90c0045d5862d210a86b93af567c223e94a"
+          },
+          "wcvp_names.csv": {
+            "bytes": 300826661,
+            "sha256": "b77396d5b71b777ef188095f48c96702cb1aaf77bd70b9fceefa0a46a71275e6"
+          }
+        },
+        "exact_used_archive_match": true,
+        "status": "retrieved",
+        "url": "https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip"
+      },
+      "eu_poll_trait": {
+        "record_id": 18032357,
+        "doi": "10.5281/zenodo.18032357",
+        "title": "Dataset for EuPollTrait - Trait Data for 3,000 European Wild Bee and Hoverfly Species",
+        "version": "Version 1.0",
+        "publication_date": "2025-12-23",
+        "license": {
+          "id": "cc-by-4.0"
+        },
+        "rights": null,
+        "files": [
+          {
+            "key": "pollinator_traits_bees_hoverflies_repository.zip",
+            "checksum": "md5:7a50cc03e2c5a287e663dc5d029f8026",
+            "size": 3863918
+          }
+        ],
+        "metadata_sha256": "5782b0300c0016517e0c4c1cbc58745c9a211ee2cf306915dec1ddd115457888",
+        "status": "retrieved",
+        "url": "https://zenodo.org/api/records/18032357"
+      },
+      "globi_curated": {
+        "record_id": 18303036,
+        "doi": "10.5281/zenodo.18303036",
+        "title": "A curated and integrated dataset for exploring global bee-plant interactions",
+        "version": "v 3.1",
+        "publication_date": "2026-01-20",
+        "license": {
+          "id": "cc-by-4.0"
+        },
+        "rights": null,
+        "files": [
+          {
+            "key": "GloBI_Curated.csv",
+            "checksum": "md5:a8e280aad62f2f6d99ff00f84ef30cd1",
+            "size": 611932610
+          },
+          {
+            "key": "GloBI_taxonomic_review.csv",
+            "checksum": "md5:128343e52804727e0f153b7b9107413f",
+            "size": 8927
+          },
+          {
+            "key": "GloBI_bee_plant_Interactions_Summary.csv",
+            "checksum": "md5:f90985e5df28f78f62119c7f399d7fd7",
+            "size": 136096
+          }
+        ],
+        "metadata_sha256": "77626593df1e7c73e034453d5c9e501102e9a73968ca60bd349225d17ae0a5a5",
+        "status": "retrieved",
+        "url": "https://zenodo.org/api/records/18303036"
+      },
+      "dryad_version": {
+        "record_id": null,
+        "doi": null,
+        "title": "Data from: European bee diversity: Taxonomic and phylogenetic patterns",
+        "version": 4,
+        "publication_date": "2023-04-12",
+        "license": null,
+        "rights": null,
+        "files": [],
+        "metadata_sha256": "4d6c8f87a82371658429b5ba5382694bc968c0f02fb666482bd1a87ba39c0515",
+        "status": "retrieved",
+        "url": "https://datadryad.org/api/v2/versions/229629"
+      }
+    },
+    "raw_data_exported": false,
+    "catalogue_archive_exact_used_match": true,
+    "sftp_archive_exact_used_match": true,
+    "catalogue_sftp_member_match": true,
+    "catalogue_v16_member_equivalence_to_used": true
+  }
+}
