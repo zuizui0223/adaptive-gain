@@ -4,7 +4,7 @@
 Published-study labels are not independent provenance groups. No fitted effects,
 date imputation, taxonomic guess, or post-result support relaxation.
 """
-import argparse,collections,itertools,json,re
+import argparse,collections,itertools,json,re,calendar
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -123,7 +123,7 @@ def roswell(d,tubes):
     z,flow=common_counts(x,valid,tubes)
     flow.update(original_rows=len(q),unique_nonempty_specimen_ID_rows=int(uid.sum()),full_split_bee_name_conflicts=int(conflict.sum()),
        literal_site_round_keys=int(x[["site","round"]].drop_duplicates().shape[0]),
-       keep_flag_counts=counts(q.keep),det_flag_counts=counts(q.det))
+       keep_flag_counts=counts(q.keep),det_flag_category_count=int(q.det.nunique()))
     readme=txt(d["Roswell_etal_2019_PLoSOne_README.txt"])
     defs=[l.strip()[:300] for l in readme.splitlines() if "@" not in l and re.search(r"\b(keep|det|uniqueID|plant_species|plant_genus|sampling_round|sday|site|bee_species|bee_genus|plant_code)\b",l,re.I)][:80]
     rlines=[]
@@ -133,6 +133,20 @@ def roswell(d,tubes):
     # Three predeclared candidate geometries; no raw labels/coordinates.
     # The broad all-literal counts need not reproduce the published cohort.
     # A label-based round screen is not a new inferential test.
+    # Exact original GLMM admission expression, applied BEFORE the
+    # strict taxonomy and specimen screen. This is source-code replay,
+    # not an invented exclusion to hit an article total.
+    paper_mask=q.bee_sex.isin(["M","F"])&q.keep.eq("Y")&q.site.ne("Featherbed")&q.bee_species.ne("sp")&q.plant_code.ne("NECTARY")
+    original=q.loc[paper_mask]
+    flow["original_GLMM_filter_rows"]=len(original)
+    flow["original_GLMM_filter_sites"]=int(original.site.nunique())
+    flow["original_GLMM_filter_rounds"]=int(original.sampling_round.nunique())
+    flow["original_GLMM_filter_bee_labels"]=int(original.bee.nunique())
+    flow["original_GLMM_filter_plant_codes"]=int(original.plant_code.nunique())
+    flow["matches_reported_18698_and_six_sites_five_rounds"]=bool(len(original)==18698 and original.site.nunique()==6 and original.sampling_round.nunique()==5)
+    paper=z.loc[paper_mask.loc[z.index]].copy()
+    paper_dates=pd.to_datetime(q.sday,format="%Y-%m-%d",errors="coerce")
+    paper=paper.loc[paper_dates.loc[paper.index].notna()&paper["round"].between(1,5)]
     positive_flag=q.keep.str.strip().str.casefold().isin({"true","t","1","yes","y"})
     original_candidate=z.loc[positive_flag.loc[z.index]&z["round"].between(1,5)].copy()
     return {"encoding":enc,"flow":flow,"documentation":defs,"original_code_excerpt":rlines,
@@ -141,6 +155,9 @@ def roswell(d,tubes):
       "positive_keep_flag_round1to5_candidate":{"rows":len(original_candidate),"sites":int(original_candidate.site.nunique()),
           "spatial":readiness(original_candidate,["study"],["site","round"]),
           "temporal":readiness(original_candidate,["study","site"],["round"])},
+      "original_GLMM_filter_strict_link_candidate":{"rows":len(paper),"sites":int(paper.site.nunique()),
+          "site_round_frame":readiness(paper,["study"],["site","round"]),
+          "temporal":readiness(paper,["study","site"],["round"])},
       "spatial_frame_is_site_round_not_annual_site":True,
       "single_study_not_macro_replication":True,"original_18698_specimen_cohort_not_yet_certified":True}
 def guzman(d,tubes):
@@ -148,10 +165,22 @@ def guzman(d,tubes):
     assert len(q)==67954
     x=pd.DataFrame(index=q.index)
     x["study"]=q.study.map(clean);x["site"]=q.location_name.map(clean)
+    # Decode only literal numeric or standard English calendar month
+    # names/abbreviations. Never infer a missing day or year.
     y=pd.to_numeric(q.year_collected,errors="coerce")
-    m=pd.to_numeric(q.month_collected,errors="coerce")
+    m0=pd.to_numeric(q.month_collected,errors="coerce")
+    monmap={v.casefold():i for i in range(1,13) for v in (calendar.month_name[i],calendar.month_abbr[i])}
+    m=m0.fillna(q.month_collected.str.strip().str.casefold().map(monmap))
     day=pd.to_numeric(q.day_collected,errors="coerce")
-    x["date"]=pd.to_datetime(pd.DataFrame({"year":y,"month":m,"day":day}),errors="coerce")
+    # Require integer components in the published year interval.
+    yok=y.between(2005,2017)&y.mod(1).eq(0)
+    mok=m.between(1,12)&m.mod(1).eq(0)
+    dok=day.between(1,31)&day.mod(1).eq(0)
+    x["date"]=pd.to_datetime(pd.DataFrame({"year":y.where(yok),"month":m.where(mok),"day":day.where(dok)}),errors="coerce")
+    date_audit={"integer_year_in_published_interval":int(yok.sum()),"numeric_month_rows":int(m0.notna().sum()),
+       "standard_month_names_resolved":int((m0.isna()&m.notna()).sum()),"valid_month_rows":int(mok.sum()),
+       "integer_day_rows":int(dok.sum()),"month_field_categories":counts(q.month_collected) if q.month_collected.nunique()<=30 else None,
+       "all_components_valid_before_calendar_check":int((yok&mok&dok).sum())}
     x["year"]=x.date.dt.year;x["fortnight"]=((x.date.dt.dayofyear-1)//14)
     x["p"]=literal_names(q.plant_species);x["b"]=joined(q.pollinator_genus,q.pollinator_species)
     x["family"]=q.pollinator_family
@@ -168,7 +197,7 @@ def guzman(d,tubes):
     z,flow=common_counts(x,valid,tubes)
     flow.update(original_rows=len(q),net_rows=int(net.sum()),non_net_rows=int((~net).sum()),
         unique_nonempty_catalog_rows=int(uid.sum()),valid_dates=int(x.date.notna().sum()),
-        conflicted_site_coordinate_keys=len(bad),direct_valid_key_rows=int(valid.sum()))
+        conflicted_site_coordinate_keys=len(bad),direct_valid_key_rows=int(valid.sum()),date_field_audit=date_audit)
     # Count the method and study scope; not a certified protocol map.
     # Published direct-netting studies include noncomparable designs;
     # no mixed-method interpretation or pooling into an effect model.
@@ -187,6 +216,8 @@ def self_test():
     assert scientific("Bombus","Apis mellifera") is None
     assert scientific("Bombus","sp") is None and scientific("Bombus","cf terrestris") is None
     a=pd.Series(["NA","x","x","y"]);assert unique_id(a).tolist()==[False,False,False,True]
+    mm={v.casefold():i for i in range(1,13) for v in (calendar.month_name[i],calendar.month_abbr[i])}
+    assert mm["june"]==6 and mm["jun"]==6 and "unknown" not in mm
     print("AG_AMERICAN_DIRECT_LINK_SUPPORT_SELF_TEST_PASS",flush=True)
 def run(archives,out):
     pin=json.loads(RECEIPT.read_text())["result"]["sources"]
