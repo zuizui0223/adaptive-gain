@@ -53,6 +53,7 @@ def source():
     vid=href.rsplit("/",1)[-1];fl,fh=meta(API+"versions/"+vid+"/files?per_page=100")
     files=[{k:f.get(k) for k in ("path","size","digest","digestType","status")} for f in fl["_embedded"]["stash:files"]]
     assert len(files)==len(FILES) and {Path(x["path"]).name for x in files}==FILES
+    assert vid=="76211","source version changed since verified intake"
     raw=get(API+"versions/"+vid+"/download")
     d={}
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -68,6 +69,8 @@ def source():
         assert kind in {"md5","sha1","sha256","sha512"} and len(b)==int(f["size"])
         assert hashlib.new(kind,b).hexdigest()==str(f["digest"]).casefold()
         checks[n]=sha(b)
+    pinned=json.loads((BASE_DIR.parent/"results/20261203_regional_lineage_shock/schwarz_source_intake_verified_job_log.json").read_text())["result"]["source"]
+    assert checks==pinned["member_sha256"],"verified member pins changed"
     return d,{"doi":DOI,"publisher_page_date":DATE,"version_publication_date":v.get("publicationDate"),"version_selection":selection,"version_inventory":summary,"title":j.get("title"),"license":j.get("license"),
        "version_id":vid,"version":v.get("versionNumber"),"metadata_sha256":h,
        "versions_metadata_sha256":vh,"files_metadata_sha256":fh,"files":files,
@@ -84,8 +87,8 @@ def resolve(q,aliases):
 def header_map(q):
     # Explicit source roles: lower is plant, higher is visitor, per Dryad.
     aliases={"study":{"study","studyid","studyname","dataset","datasetid"},
-       "site":{"site","siteid","sitename","locality"},
-       "date":{"date","samplingdate","observationdate"},
+       "site":{"site","siteid","sitename","locality","ssite"},
+       "date":{"date","samplingdate","observationdate","cdate"},
        "country":{"country","countryname"},
        "plant":{"lower"},"visitor":{"higher"}}
     return {k:resolve(q,v) for k,v in aliases.items()}
@@ -137,7 +140,7 @@ def literal_names(x):
     # The original parser admits exact binomials; additionally exclude
     # obvious placeholder epithets that are not scientific names.
     return v.where(~v.fillna("").str.split().str[-1].isin({"sp","spp","cf","aff","indet","unknown","unidentified","morphospecies"}))
-def screen(q,m,tube,overlap):
+def screen(q,m,tube,overlap,unresolved):
     # Only a necessary count screen BEFORE family/bee, WCVP and original
     # method validation. Do not use lower support as a final analysis
     # failure because source taxon-code crosswalks may yet be documented.
@@ -145,6 +148,14 @@ def screen(q,m,tube,overlap):
     assert set(["study","site","date","plant","visitor"])<=set(x)
     # Original shifted dates: no conversion back or assumed true year.
     dt=pd.to_datetime(x.date,format="%Y-%m-%d",errors="coerce")
+    # Original frequency must be finite and positive. Count records and
+    # frequencies separately; never equate table rows with individual visits.
+    x["freq"]=pd.to_numeric(q["freq"],errors="coerce")
+    positive=np.isfinite(x["freq"])&x["freq"].gt(0)
+    x["grain"]=q["sgrain"].str.strip()
+    x["largestgrain"]=q["largestgrain"].str.strip()
+    x["grain_id"]=q["sgrainID"].str.strip()
+    x["allSites"]=q["allSites"].str.strip()
     x["year"]=dt.dt.year
     x["p"]=literal_names(x.plant);x["b"]=literal_names(x.visitor)
     # Quarantine collisions within original study label. Exact distinct
@@ -153,8 +164,11 @@ def screen(q,m,tube,overlap):
         collisions=x.dropna(subset=[k]).groupby(["study",k])[raw].nunique()
         bad=set(collisions[collisions>1].index)
         if bad:x.loc[[ (s,n) in bad for s,n in zip(x.study,x[k]) ],k]=None
-    valid=x.study.ne("")&x.site.ne("")&x.year.notna()&x.p.notna()&x.b.notna()
+    valid=positive&x.study.ne("")&x.site.ne("")&x.year.notna()&x.p.notna()&x.b.notna()
     count={"original_rows":len(x),"parseable_iso_dates":int(dt.notna().sum()),
+       "positive_frequency_rows":int(positive.sum()),"positive_frequency_sum":float(x.loc[positive,"freq"].sum()),
+       "published_grain_counts":{str(k):int(v) for k,v in x.grain.value_counts().items()},
+       "published_largestgrain_counts":{str(k):int(v) for k,v in x.largestgrain.value_counts().items()},
        "literal_plant_binomial_rows":int(x.p.notna().sum()),"literal_visitor_binomial_rows":int(x.b.notna().sum()),
        "site_date_and_both_literal_name_rows":int(valid.sum()),
        "tube_join_rows":int((valid&x.p.isin(tube)).sum())}
@@ -173,6 +187,8 @@ def screen(q,m,tube,overlap):
             e=g[["p","b"]].drop_duplicates()
             if e.p.nunique()<5 or e.b.nunique()<5:continue
             if temporal and g.date.nunique()<2:continue
+            # Keep the original optimistic geometry, with a distinct
+            # strict effort screen below. Grain and effort not certified.
             sites+=1
             # Temporal frame keeps the same site and year; never treats
             # fourteen-day bins as distinct independent geographic sites.
@@ -203,12 +219,17 @@ def screen(q,m,tube,overlap):
          "exclude_exact_doi_overlaps_site_year":count_support(x.loc[~x.study.isin(overlap)],False),
          "separate_temporal_site_year_fortnight_diagnostic":count_support(x,True),
          "temporal_scope_exclude_exact_doi_overlaps":count_support(x.loc[~x.study.isin(overlap)],True),
+         "doi_resolved_nonoverlap_site_year":count_support(x.loc[~x.study.isin(set(overlap)|set(unresolved))],False),
+         "doi_resolved_nonoverlap_fortnight":count_support(x.loc[~x.study.isin(set(overlap)|set(unresolved))],True),
+         "tube_join_rows_by_study":{str(k):int(v) for k,v in x.study.value_counts().items()},
          "not_certified_bee_taxonomy_or_provenance_groups":True,
          "no_effect_or_source_admission":True}
     return out
 def self_test():
     q=pd.DataFrame({"study":["a"],"site":["b"],"date":["2020-01-01"],"lower":["Campanula punctata"],"higher":["Bombus sp1"]})
     assert header_map(q)["plant"]=="lower" and header_map(q)["visitor"]=="higher"
+    assert header_map(q.rename(columns={"site":"sSite","date":"cdate"}))["site"]=="sSite"
+    assert header_map(q.rename(columns={"site":"sSite","date":"cdate"}))["date"]=="cdate"
     assert literal_names(pd.Series(["Bombus terrestris","Bombus sp","A. b","001"])).notna().tolist()==[True,False,False,False]
     print("AG_SCHWARZ_SOURCE_INTAKE_SELF_TEST_PASS",flush=True)
 def run(archives,out):
@@ -229,13 +250,16 @@ def run(archives,out):
         ans["provenance"]=audit
         if m["country"] is not None:ans["country_label_counts"]={str(k):int(v) for k,v in q[m["country"]].value_counts().items()}
         if all(m[k] is not None for k in ("study","site","date","plant","visitor")):
-            try:ans["support_screen"]=screen(q,m,tubes,set(audit["exact_euppollnet_doi_overlaps"]))
+            try:ans["support_screen"]=screen(q,m,tubes,set(audit["exact_euppollnet_doi_overlaps"]),set(audit["study_labels_without_doi"]))
             except Exception as e:ans["support_screen"]={"status":"schema_or_count_failure","error_type":type(e).__name__,"detail":str(e)[:200]}
         else:ans["support_screen"]={"status":"required_source_keys_unresolved"}
     else:ans["support_screen"]={"status":"required_study_key_unresolved"}
     # Publisher aggregation code's identifiers only. No execution or
     # exporting individual interaction rows or source contact fields.
     r=d["OIK-07303_network_aggregation.R"].decode("utf-8-sig",errors="replace")
+    # Source script lines documenting the site/date/frequency/grain fields;
+    # do not execute the original result code or export interaction rows.
+    ans["aggregation_key_code_lines"]=[l.strip()[:300] for l in r.splitlines() if re.search(r"\\b(cdate|sSite|allSites|sgrain|sgrainID|largestgrain|freq)\\b",l)][:80]
     ans["aggregation_code_identifiers"]=sorted({s for s in re.findall(r"\$([A-Za-z][A-Za-z0-9_.]*)",r)})[:120]
     out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(ans,indent=2,allow_nan=False)+"\n")
     print("AG_SCHWARZ_SOURCE_INTAKE_RESULT",json.dumps(ans,allow_nan=False),flush=True)

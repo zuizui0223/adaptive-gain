@@ -1,0 +1,329 @@
+{
+  "run": 47499803832,
+  "job": 145611030999,
+  "head": "0e8c3636b5de2a0d6a53c36bee461699abf10d13",
+  "artifact_digest_reported": "1148dea1b39a56cf54f9a64f1d9fbc21d8a156230b2782ae4f04fafcca6ab2cd",
+  "result": {
+    "source": {
+      "doi": "10.5061/dryad.qz612jmbp",
+      "publisher_page_date": "2021-05-09",
+      "version_publication_date": "2021-05-09",
+      "version_selection": "canonical_dataset_version_when_page_date_ambiguous",
+      "version_inventory": [
+        {
+          "version_number": 2,
+          "publication_date": "2021-05-09",
+          "self": "/api/v2/versions/68548"
+        },
+        {
+          "version_number": 3,
+          "publication_date": "2021-05-09",
+          "self": "/api/v2/versions/76211"
+        }
+      ],
+      "title": "Data from: Temporal scale-dependence of plant-pollinator networks",
+      "license": "https://spdx.org/licenses/CC0-1.0.html",
+      "version_id": "76211",
+      "version": 3,
+      "metadata_sha256": "33c3da4c9dc69d595d09f581739c1d0e43a8cc2637c211c5b1e9701f7c0139ac",
+      "versions_metadata_sha256": "2a860be8a9d35507e6584790901bf09e8bcb1f41f899f26156db745c66bf78ac",
+      "files_metadata_sha256": "e6cd15f0ed5e44005f826e0ac8d01a6b6a755b0675e5e051a9a3b016e0f754a9",
+      "files": [
+        {
+          "path": "OIK-07303_betalinkr.R",
+          "size": 12754,
+          "digest": "87343ad27d622a235c1a15b9a8bac27021887c8e81fb48d598e56c47a6591a0a",
+          "digestType": "sha-256",
+          "status": "copied"
+        },
+        {
+          "path": "OIK-07303_database.csv",
+          "size": 18989528,
+          "digest": "9a9d865501d80312b0d856cc023956020fb99f744dba2b6c3192aa1540e20a3f",
+          "digestType": "sha-256",
+          "status": "copied"
+        },
+        {
+          "path": "OIK-07303_functions.R",
+          "size": 33128,
+          "digest": "ecf4f8a5989e1b6a85f276826a69a379ddcf8a1a80276df60676ada6611f1de1",
+          "digestType": "sha-256",
+          "status": "copied"
+        },
+        {
+          "path": "OIK-07303_network_aggregation.R",
+          "size": 5392,
+          "digest": "edcd482833c75309ec078a449abbdb424434ac437a90cce08a225de4e6eb35e9",
+          "digestType": "sha-256",
+          "status": "copied"
+        },
+        {
+          "path": "OIK-07303_original_studies.xlsx",
+          "size": 15036,
+          "digest": "4559b01a97cfa6b15c8e430078d45460ee70a3d2abb88bbd66305436cebf384c",
+          "digestType": "sha-256",
+          "status": "created"
+        },
+        {
+          "path": "OIK-07303_results.csv",
+          "size": 570533,
+          "digest": "2f8aaff0394d3619bad8c3521bb447e23ba3b72d401f59cf5a5562e46c6a37fe",
+          "digestType": "sha-256",
+          "status": "copied"
+        },
+        {
+          "path": "README.pdf",
+          "size": 112482,
+          "digest": "2ffaa1ba8ac290a06e87dc0c3d1bd9c55da0a2c8e796811d527af530b6bffedd",
+          "digestType": "sha-256",
+          "status": "copied"
+        }
+      ],
+      "archive_sha256": "096ea5e9d35a1354ab8fe9192773361fc0426a927609c37884d3572f8b5520b0",
+      "member_sha256": {
+        "OIK-07303_betalinkr.R": "87343ad27d622a235c1a15b9a8bac27021887c8e81fb48d598e56c47a6591a0a",
+        "OIK-07303_database.csv": "9a9d865501d80312b0d856cc023956020fb99f744dba2b6c3192aa1540e20a3f",
+        "OIK-07303_functions.R": "ecf4f8a5989e1b6a85f276826a69a379ddcf8a1a80276df60676ada6611f1de1",
+        "OIK-07303_network_aggregation.R": "edcd482833c75309ec078a449abbdb424434ac437a90cce08a225de4e6eb35e9",
+        "OIK-07303_original_studies.xlsx": "4559b01a97cfa6b15c8e430078d45460ee70a3d2abb88bbd66305436cebf384c",
+        "OIK-07303_results.csv": "2f8aaff0394d3619bad8c3521bb447e23ba3b72d401f59cf5a5562e46c6a37fe",
+        "README.pdf": "2ffaa1ba8ac290a06e87dc0c3d1bd9c55da0a2c8e796811d527af530b6bffedd"
+      }
+    },
+    "database_schema": {
+      "rows": 150914,
+      "headers": [
+        "study",
+        "cdate",
+        "sSite",
+        "allSites",
+        "lower",
+        "higher",
+        "freq",
+        "sgrain",
+        "sgrainID",
+        "largestgrain"
+      ],
+      "nonempty": {
+        "study": 150914,
+        "cdate": 150914,
+        "sSite": 150914,
+        "allSites": 150914,
+        "lower": 150914,
+        "higher": 150913,
+        "freq": 150914,
+        "sgrain": 150914,
+        "sgrainID": 150914,
+        "largestgrain": 150914
+      }
+    },
+    "encoding": "cp1252",
+    "resolved_columns": {
+      "study": "study",
+      "site": null,
+      "date": null,
+      "country": null,
+      "plant": "lower",
+      "visitor": "higher"
+    },
+    "original_network_rows_in_publication": 124708,
+    "parent_metadata_pin": {
+      "sha256": "adb396f31e7e7e3257425872b92d56c1051ca05849c6228a39675a71364d4833",
+      "expected_sha256": "adb396f31e7e7e3257425872b92d56c1051ca05849c6228a39675a71364d4833",
+      "bytes": 28483,
+      "git_blob": "f9708e2f2b142ab2437a8be9d16e33aaefdef0ed"
+    },
+    "parent_doi_count": 36,
+    "numeric_tube_source_species": 11252,
+    "scope": "source/schema/provenance and necessary counts only",
+    "raw_rows_exported": false,
+    "study_label_counts": {
+      "Weiner2014": 27606,
+      "WinfreeYYd": 17740,
+      "Kaiser-Bunbury2017": 12235,
+      "Benadi2014": 10504,
+      "MacLeod2016": 8369,
+      "Chacoff2018": 7475,
+      "Petanidou2008": 6095,
+      "Lara-Romero2016": 5542,
+      "WinfreeYYb": 5328,
+      "CaraDonna2017": 5150,
+      "Fang2016": 5136,
+      "WinfreeYYa": 4871,
+      "WinfreeYYe": 4496,
+      "Alarcon2008": 4032,
+      "CaraDonnaYY": 3556,
+      "ResascoYY": 2810,
+      "LeBuhnYY": 2667,
+      "Fruend2010": 2215,
+      "Heil2018": 2130,
+      "Burkle2012": 1590,
+      "Rasmussen2013": 1566,
+      "Vazquez2003": 1538,
+      "Winfree2014": 1376,
+      "WinfreeYYf": 1243,
+      "Burkle2013a": 1129,
+      "Thompson2018": 1036,
+      "Simanonok2014": 989,
+      "Olito2015": 902,
+      "Burkle2013b": 854,
+      "WinfreeYYc": 734
+    },
+    "provenance": {
+      "sheets": [
+        {
+          "sheet": "Table1",
+          "rows": 31,
+          "columns": 8,
+          "header_terms": [
+            "Country",
+            "DOI",
+            "Reference",
+            "Study"
+          ],
+          "exact_study_label_rows": 30
+        }
+      ],
+      "study_labels_with_exact_workbook_row": 30,
+      "study_labels_with_doi": 25,
+      "study_dois": {
+        "Alarcon2008": [
+          "10.1111/j.0030-1299.2008.16987.x"
+        ],
+        "Benadi2014": [
+          "10.1111/1365-2656.12158",
+          "10.5061/dryad.8mn44"
+        ],
+        "Burkle2012": [
+          "10.1890/12-0367.1"
+        ],
+        "Burkle2013a": [
+          "10.1126/science.1232728"
+        ],
+        "Burkle2013b": [
+          "10.1126/science.1232728"
+        ],
+        "CaraDonna2017": [
+          "10.1111/ele.12740",
+          "10.6073/pasta/27dc02fe1655e3896f20326fed5cb95f"
+        ],
+        "CaraDonnaYY": [],
+        "Chacoff2018": [
+          "10.1002/ecy.2063",
+          "10.1111/j.1365-2656.2011.01883.x",
+          "10.5061/dryad.8cz8w9gm1"
+        ],
+        "Fang2016": [
+          "10.1111/1749-4877.12190"
+        ],
+        "Fruend2010": [
+          "10.1111/j.1461-0248.2011.01654.x",
+          "10.1111/j.1600-0706.2010.18450.x"
+        ],
+        "Heil2018": [
+          "10.1016/j.foreco.2018.05.009"
+        ],
+        "Kaiser-Bunbury2017": [
+          "10.1038/nature21071"
+        ],
+        "Lara-Romero2016": [
+          "10.1111/1365-2435.12637",
+          "10.5061/dryad.p869n"
+        ],
+        "LeBuhnYY": [],
+        "MacLeod2016": [
+          "10.1002/ecy.1574"
+        ],
+        "Olito2015": [
+          "10.1111/oik.01439"
+        ],
+        "Petanidou2008": [
+          "10.1016/j.actao.2014.06.001",
+          "10.1111/j.1461-0248.2008.01170.x",
+          "10.12681/eadd/10184"
+        ],
+        "Rasmussen2013": [
+          "10.1111/oik.05074",
+          "10.1371/journal.pone.0081694"
+        ],
+        "ResascoYY": [],
+        "Simanonok2014": [
+          "10.1890/es14-00323.1"
+        ],
+        "Thompson2018": [
+          "10.1007/s00442-018-4096-4"
+        ],
+        "Vazquez2003": [
+          "10.1046/j.1461-0248.2003.00534.x"
+        ],
+        "Weiner2014": [
+          "10.1038/ncomms8989",
+          "10.1890/13-0436.1"
+        ],
+        "Winfree2014": [
+          "10.1086/675716"
+        ],
+        "WinfreeYYa": [
+          "10.1111/1365-2664.13543",
+          "10.5061/dryad.gf1vhhmjv"
+        ],
+        "WinfreeYYb": [
+          "10.1111/1365-2664.13543",
+          "10.5061/dryad.gf1vhhmjv"
+        ],
+        "WinfreeYYc": [],
+        "WinfreeYYd": [
+          "10.1371/journal.pone.0214909",
+          "10.5061/dryad.c3rr6q1"
+        ],
+        "WinfreeYYe": [],
+        "WinfreeYYf": [
+          "10.1111/1365-2656.13003",
+          "10.5061/dryad.2bm34c2"
+        ]
+      },
+      "exact_euppollnet_doi_overlaps": {
+        "Benadi2014": [
+          "10.1111/1365-2656.12158"
+        ],
+        "Lara-Romero2016": [
+          "10.5061/dryad.p869n"
+        ]
+      },
+      "study_labels_without_exact_workbook_row": [],
+      "study_labels_without_doi": [
+        "CaraDonnaYY",
+        "LeBuhnYY",
+        "ResascoYY",
+        "WinfreeYYc",
+        "WinfreeYYe"
+      ],
+      "doi_disjoint_not_independence": true
+    },
+    "support_screen": {
+      "status": "required_source_keys_unresolved"
+    },
+    "aggregation_code_identifiers": [
+      "NODF",
+      "NODFc",
+      "Var1",
+      "allSites",
+      "cdate",
+      "connectance",
+      "freq",
+      "higher",
+      "largestgrain",
+      "link.cov",
+      "lower",
+      "maxNODF",
+      "plan.cov",
+      "plant.species",
+      "poll.cov",
+      "pollinator.species",
+      "sSite",
+      "sgrain",
+      "sgrainID",
+      "study"
+    ]
+  }
+}
