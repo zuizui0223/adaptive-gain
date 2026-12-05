@@ -4,6 +4,12 @@ A finite structural theory of **when outcome-contingent measurement choice is st
 
 The repository was extracted from a cross-repository comparison of `mrod`, `payoff`, and `balance`. Those repositories retain ownership of their scientific models; this repository abstracts only the finite decision structure.
 
+## Research scope after the 2026-12-05 consolidation
+
+The active non-theoretical empirical and macroecological research intake is now in [fd, PR #112](https://github.com/zuizui0223/fd/pull/112), with the [verified import](https://github.com/zuizui0223/fd/tree/3805e2d6569a625f878806d237439c40f4c5d2c5/imports/adaptive_gain_empirical) merged via [FD PR #113](https://github.com/zuizui0223/fd/pull/113). Continue empirical development there, subject to FD's provenance and ownership boundary. The transferred files are preserved as source-pinned evidence candidates, not independently validated results. Original branches remain available for history and reproducibility.
+
+This repository retains the mathematical theory, exact structural results, synthetic-only constructions, and theoretical submissions. No original branch, data or proof is deleted by this routing change.
+
 ## Core theorem
 
 For a finite hidden-world set, declared target map, positive query costs, and deterministic query outcomes,
