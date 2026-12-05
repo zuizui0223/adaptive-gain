@@ -1,0 +1,837 @@
+{
+  "run": 47501797905,
+  "job": 145617279578,
+  "head": "eacdd7f4ae2fffd598df9d09724e8c220efcb25a",
+  "artifact_digest_reported": "1aa6a9c1b9335e92ae7c7d987f425ef757a52e742ee786fd69eee0dff5c3308e",
+  "result": {
+    "source": {
+      "doi": "10.5061/dryad.qz612jmbp",
+      "publisher_page_date": "2021-05-09",
+      "version_publication_date": "2021-05-09",
+      "version_selection": "canonical_dataset_version_when_page_date_ambiguous",
+      "version_inventory": [
+        {
+          "version_number": 2,
+          "publication_date": "2021-05-09",
+          "self": "/api/v2/versions/68548"
+        },
+        {
+          "version_number": 3,
+          "publication_date": "2021-05-09",
+          "self": "/api/v2/versions/76211"
+        }
+      ],
+      "title": "Data from: Temporal scale-dependence of plant-pollinator networks",
+      "license": "https://spdx.org/licenses/CC0-1.0.html",
+      "version_id": "76211",
+      "version": 3,
+      "metadata_sha256": "33c3da4c9dc69d595d09f581739c1d0e43a8cc2637c211c5b1e9701f7c0139ac",
+      "versions_metadata_sha256": "2a860be8a9d35507e6584790901bf09e8bcb1f41f899f26156db745c66bf78ac",
+      "files_metadata_sha256": "e6cd15f0ed5e44005f826e0ac8d01a6b6a755b0675e5e051a9a3b016e0f754a9",
+      "files": [
+        {
+          "path": "OIK-07303_betalinkr.R",
+          "size": 12754,
+          "digest": "87343ad27d622a235c1a15b9a8bac27021887c8e81fb48d598e56c47a6591a0a",
+          "digestType": "sha-256",
+          "status": "copied"
+        },
+        {
+          "path": "OIK-07303_database.csv",
+          "size": 18989528,
+          "digest": "9a9d865501d80312b0d856cc023956020fb99f744dba2b6c3192aa1540e20a3f",
+          "digestType": "sha-256",
+          "status": "copied"
+        },
+        {
+          "path": "OIK-07303_functions.R",
+          "size": 33128,
+          "digest": "ecf4f8a5989e1b6a85f276826a69a379ddcf8a1a80276df60676ada6611f1de1",
+          "digestType": "sha-256",
+          "status": "copied"
+        },
+        {
+          "path": "OIK-07303_network_aggregation.R",
+          "size": 5392,
+          "digest": "edcd482833c75309ec078a449abbdb424434ac437a90cce08a225de4e6eb35e9",
+          "digestType": "sha-256",
+          "status": "copied"
+        },
+        {
+          "path": "OIK-07303_original_studies.xlsx",
+          "size": 15036,
+          "digest": "4559b01a97cfa6b15c8e430078d45460ee70a3d2abb88bbd66305436cebf384c",
+          "digestType": "sha-256",
+          "status": "created"
+        },
+        {
+          "path": "OIK-07303_results.csv",
+          "size": 570533,
+          "digest": "2f8aaff0394d3619bad8c3521bb447e23ba3b72d401f59cf5a5562e46c6a37fe",
+          "digestType": "sha-256",
+          "status": "copied"
+        },
+        {
+          "path": "README.pdf",
+          "size": 112482,
+          "digest": "2ffaa1ba8ac290a06e87dc0c3d1bd9c55da0a2c8e796811d527af530b6bffedd",
+          "digestType": "sha-256",
+          "status": "copied"
+        }
+      ],
+      "archive_sha256": "71b273b5201c792d2e1e0d65e4541420568ed957c94a8fb5d0732c9073756f6f",
+      "member_sha256": {
+        "OIK-07303_betalinkr.R": "87343ad27d622a235c1a15b9a8bac27021887c8e81fb48d598e56c47a6591a0a",
+        "OIK-07303_database.csv": "9a9d865501d80312b0d856cc023956020fb99f744dba2b6c3192aa1540e20a3f",
+        "OIK-07303_functions.R": "ecf4f8a5989e1b6a85f276826a69a379ddcf8a1a80276df60676ada6611f1de1",
+        "OIK-07303_network_aggregation.R": "edcd482833c75309ec078a449abbdb424434ac437a90cce08a225de4e6eb35e9",
+        "OIK-07303_original_studies.xlsx": "4559b01a97cfa6b15c8e430078d45460ee70a3d2abb88bbd66305436cebf384c",
+        "OIK-07303_results.csv": "2f8aaff0394d3619bad8c3521bb447e23ba3b72d401f59cf5a5562e46c6a37fe",
+        "README.pdf": "2ffaa1ba8ac290a06e87dc0c3d1bd9c55da0a2c8e796811d527af530b6bffedd"
+      }
+    },
+    "database_schema": {
+      "rows": 150914,
+      "headers": [
+        "study",
+        "cdate",
+        "sSite",
+        "allSites",
+        "lower",
+        "higher",
+        "freq",
+        "sgrain",
+        "sgrainID",
+        "largestgrain"
+      ],
+      "nonempty": {
+        "study": 150914,
+        "cdate": 150914,
+        "sSite": 150914,
+        "allSites": 150914,
+        "lower": 150914,
+        "higher": 150913,
+        "freq": 150914,
+        "sgrain": 150914,
+        "sgrainID": 150914,
+        "largestgrain": 150914
+      }
+    },
+    "encoding": "cp1252",
+    "resolved_columns": {
+      "study": "study",
+      "site": "sSite",
+      "date": "cdate",
+      "country": null,
+      "plant": "lower",
+      "visitor": "higher"
+    },
+    "original_network_rows_in_publication": 124708,
+    "parent_metadata_pin": {
+      "sha256": "adb396f31e7e7e3257425872b92d56c1051ca05849c6228a39675a71364d4833",
+      "expected_sha256": "adb396f31e7e7e3257425872b92d56c1051ca05849c6228a39675a71364d4833",
+      "bytes": 28483,
+      "git_blob": "f9708e2f2b142ab2437a8be9d16e33aaefdef0ed"
+    },
+    "parent_doi_count": 36,
+    "numeric_tube_source_species": 11252,
+    "scope": "source/schema/provenance and necessary counts only",
+    "raw_rows_exported": false,
+    "study_label_counts": {
+      "Weiner2014": 27606,
+      "WinfreeYYd": 17740,
+      "Kaiser-Bunbury2017": 12235,
+      "Benadi2014": 10504,
+      "MacLeod2016": 8369,
+      "Chacoff2018": 7475,
+      "Petanidou2008": 6095,
+      "Lara-Romero2016": 5542,
+      "WinfreeYYb": 5328,
+      "CaraDonna2017": 5150,
+      "Fang2016": 5136,
+      "WinfreeYYa": 4871,
+      "WinfreeYYe": 4496,
+      "Alarcon2008": 4032,
+      "CaraDonnaYY": 3556,
+      "ResascoYY": 2810,
+      "LeBuhnYY": 2667,
+      "Fruend2010": 2215,
+      "Heil2018": 2130,
+      "Burkle2012": 1590,
+      "Rasmussen2013": 1566,
+      "Vazquez2003": 1538,
+      "Winfree2014": 1376,
+      "WinfreeYYf": 1243,
+      "Burkle2013a": 1129,
+      "Thompson2018": 1036,
+      "Simanonok2014": 989,
+      "Olito2015": 902,
+      "Burkle2013b": 854,
+      "WinfreeYYc": 734
+    },
+    "provenance": {
+      "sheets": [
+        {
+          "sheet": "Table1",
+          "rows": 31,
+          "columns": 8,
+          "header_terms": [
+            "Country",
+            "DOI",
+            "Reference",
+            "Study"
+          ],
+          "exact_study_label_rows": 30
+        }
+      ],
+      "study_labels_with_exact_workbook_row": 30,
+      "study_labels_with_doi": 25,
+      "study_dois": {
+        "Alarcon2008": [
+          "10.1111/j.0030-1299.2008.16987.x"
+        ],
+        "Benadi2014": [
+          "10.1111/1365-2656.12158",
+          "10.5061/dryad.8mn44"
+        ],
+        "Burkle2012": [
+          "10.1890/12-0367.1"
+        ],
+        "Burkle2013a": [
+          "10.1126/science.1232728"
+        ],
+        "Burkle2013b": [
+          "10.1126/science.1232728"
+        ],
+        "CaraDonna2017": [
+          "10.1111/ele.12740",
+          "10.6073/pasta/27dc02fe1655e3896f20326fed5cb95f"
+        ],
+        "CaraDonnaYY": [],
+        "Chacoff2018": [
+          "10.1002/ecy.2063",
+          "10.1111/j.1365-2656.2011.01883.x",
+          "10.5061/dryad.8cz8w9gm1"
+        ],
+        "Fang2016": [
+          "10.1111/1749-4877.12190"
+        ],
+        "Fruend2010": [
+          "10.1111/j.1461-0248.2011.01654.x",
+          "10.1111/j.1600-0706.2010.18450.x"
+        ],
+        "Heil2018": [
+          "10.1016/j.foreco.2018.05.009"
+        ],
+        "Kaiser-Bunbury2017": [
+          "10.1038/nature21071"
+        ],
+        "Lara-Romero2016": [
+          "10.1111/1365-2435.12637",
+          "10.5061/dryad.p869n"
+        ],
+        "LeBuhnYY": [],
+        "MacLeod2016": [
+          "10.1002/ecy.1574"
+        ],
+        "Olito2015": [
+          "10.1111/oik.01439"
+        ],
+        "Petanidou2008": [
+          "10.1016/j.actao.2014.06.001",
+          "10.1111/j.1461-0248.2008.01170.x",
+          "10.12681/eadd/10184"
+        ],
+        "Rasmussen2013": [
+          "10.1111/oik.05074",
+          "10.1371/journal.pone.0081694"
+        ],
+        "ResascoYY": [],
+        "Simanonok2014": [
+          "10.1890/es14-00323.1"
+        ],
+        "Thompson2018": [
+          "10.1007/s00442-018-4096-4"
+        ],
+        "Vazquez2003": [
+          "10.1046/j.1461-0248.2003.00534.x"
+        ],
+        "Weiner2014": [
+          "10.1038/ncomms8989",
+          "10.1890/13-0436.1"
+        ],
+        "Winfree2014": [
+          "10.1086/675716"
+        ],
+        "WinfreeYYa": [
+          "10.1111/1365-2664.13543",
+          "10.5061/dryad.gf1vhhmjv"
+        ],
+        "WinfreeYYb": [
+          "10.1111/1365-2664.13543",
+          "10.5061/dryad.gf1vhhmjv"
+        ],
+        "WinfreeYYc": [],
+        "WinfreeYYd": [
+          "10.1371/journal.pone.0214909",
+          "10.5061/dryad.c3rr6q1"
+        ],
+        "WinfreeYYe": [],
+        "WinfreeYYf": [
+          "10.1111/1365-2656.13003",
+          "10.5061/dryad.2bm34c2"
+        ]
+      },
+      "exact_euppollnet_doi_overlaps": {
+        "Benadi2014": [
+          "10.1111/1365-2656.12158"
+        ],
+        "Lara-Romero2016": [
+          "10.5061/dryad.p869n"
+        ]
+      },
+      "study_labels_without_exact_workbook_row": [],
+      "study_labels_without_doi": [
+        "CaraDonnaYY",
+        "LeBuhnYY",
+        "ResascoYY",
+        "WinfreeYYc",
+        "WinfreeYYe"
+      ],
+      "doi_disjoint_not_independence": true
+    },
+    "support_screen": {
+      "counts": {
+        "original_rows": 150914,
+        "parseable_iso_dates": 150914,
+        "positive_frequency_rows": 150913,
+        "positive_frequency_sum": 245969,
+        "published_grain_counts": {
+          "day": 114966,
+          "month": 23466,
+          "week": 12482
+        },
+        "published_largestgrain_counts": {
+          "MacLeod2016 capemay": 8369,
+          "Chacoff2018 villavicencio": 7475,
+          "Petanidou2008 daphni": 6095,
+          "CaraDonna2017 rmbl1": 5150,
+          "Fang2016 shangrila": 5136,
+          "WinfreeYYd Baldpate": 4502,
+          "Alarcon2008 SanBern": 4032,
+          "CaraDonnaYY rmbl2": 3556,
+          "Benadi2014 4": 3492,
+          "WinfreeYYd Fox Hill": 3303,
+          "Lara-Romero2016 penalara": 3281,
+          "WinfreeYYd IAS": 3094,
+          "ResascoYY Elk M.": 2810,
+          "WinfreeYYd Cold Soil": 2481,
+          "Kaiser-Bunbury2017 Res": 2289,
+          "Lara-Romero2016 nevero": 2261,
+          "Heil2018 Heil": 2130,
+          "WinfreeYYd Lord Stirling": 1999,
+          "Kaiser-Bunbury2017 Tea": 1880,
+          "Kaiser-Bunbury2017 Tro": 1792,
+          "Benadi2014 2": 1707,
+          "Kaiser-Bunbury2017 Sal": 1705,
+          "Benadi2014 3": 1660,
+          "Rasmussen2013 greenland": 1566,
+          "WinfreeYYd URWA": 1519,
+          "Benadi2014 1": 1500,
+          "Kaiser-Bunbury2017 Cas": 1474,
+          "Kaiser-Bunbury2017 Ber": 1368,
+          "Benadi2014 5": 1367,
+          "Weiner2014 HEG31": 1058,
+          "Kaiser-Bunbury2017 Cop": 1057,
+          "Winfree2014b bowmans": 1028,
+          "Weiner2014 AEG5": 1024,
+          "Olito2015 Kananaskis": 902,
+          "Weiner2014 AEG17": 886,
+          "Weiner2014 AEG9": 874,
+          "Burkle2013b Carlinville": 854,
+          "Benadi2014 6": 778,
+          "Weiner2014 AEG3": 770,
+          "Weiner2014 AEG26": 766,
+          "Weiner2014 AEG7": 750,
+          "WinfreeYYc IAS": 734,
+          "Weiner2014 HEG7": 727,
+          "WinfreeYYd Featherbed": 722,
+          "LeBuhnYY Wappo Hill": 705,
+          "Kaiser-Bunbury2017 Ros": 670,
+          "Weiner2014 AEG48": 644,
+          "Weiner2014 AEG2": 635,
+          "Weiner2014 HEG8": 586,
+          "WinfreeYYb RO_T": 582,
+          "Weiner2014 AEG1": 563,
+          "WinfreeYYa RL_T": 561,
+          "Burkle2012 Shaw Big": 552,
+          "Weiner2014 HEG1": 542,
+          "WinfreeYYa FH_T": 531,
+          "LeBuhnYY Goode": 469,
+          "WinfreeYYf HMF": 447,
+          "Weiner2014 AEG6": 444,
+          "Weiner2014 HEG28": 442,
+          "Weiner2014 HEG29": 417,
+          "WinfreeYYb AL_T": 394,
+          "WinfreeYYb BW_T": 393,
+          "Weiner2014 HEG44": 390,
+          "Weiner2014 HEG09": 383,
+          "WinfreeYYe wat": 374,
+          "WinfreeYYe san": 372,
+          "WinfreeYYb FH_C": 372,
+          "Weiner2014 HEG22": 369,
+          "Weiner2014 HEG24": 367,
+          "WinfreeYYe non": 361,
+          "Weiner2014 HEG45": 354,
+          "WinfreeYYe che": 350,
+          "WinfreeYYb FH_T": 341,
+          "Weiner2014 AEG24": 333,
+          "LeBuhnYY Saintsbury": 332,
+          "WinfreeYYa DR_T": 328,
+          "Weiner2014 AEG27": 326,
+          "Weiner2014 AEG42": 318,
+          "WinfreeYYb MA_T": 317,
+          "Vazquez2003 Mascardi NH": 316,
+          "Weiner2014 HEG06": 310,
+          "WinfreeYYb DR_T": 310,
+          "Weiner2014 HEG6": 305,
+          "Burkle2012 Meramec Glade": 305,
+          "WinfreeYYf BHP": 303,
+          "WinfreeYYa MU_T": 303,
+          "WinfreeYYa BW_T": 302,
+          "Weiner2014 HEG5": 298,
+          "Weiner2014 AEG16": 298,
+          "LeBuhnYY Kunde": 290,
+          "Weiner2014 HEG16": 289,
+          "Weiner2014 AEG8": 287,
+          "WinfreeYYb AB_T": 286,
+          "Weiner2014 HEG47": 279,
+          "WinfreeYYb ME_C": 279,
+          "WinfreeYYe phi": 275,
+          "Burkle2013a Culp": 275,
+          "Weiner2014 HEG18": 274,
+          "WinfreeYYf SL": 270,
+          "Weiner2014 AEG10": 267,
+          "Burkle2012 Shaw small": 266,
+          "Thompson2018 Potentilla": 264,
+          "WinfreeYYb SH_T": 263,
+          "Weiner2014 AEG25": 262,
+          "Vazquez2003 Safariland": 261,
+          "WinfreeYYe tra": 258,
+          "WinfreeYYb SH_C": 258,
+          "WinfreeYYe ter": 256,
+          "Weiner2014 AEG47": 253,
+          "WinfreeYYa SH_T": 249,
+          "Weiner2014 HEG40": 242,
+          "WinfreeYYa HP_T": 239,
+          "LeBuhnYY Bouverie Preserve": 239,
+          "Weiner2014 AEG22": 238,
+          "WinfreeYYe sun": 237,
+          "Thompson2018 Prairie": 237,
+          "WinfreeYYb AL_C": 236,
+          "Weiner2014 AEG12": 236,
+          "WinfreeYYe ced": 236,
+          "Weiner2014 HEG48": 232,
+          "Weiner2014 SEG10": 220,
+          "WinfreeYYe ray": 217,
+          "Winfree2014b alex": 214,
+          "Vazquez2003 QuetrihuÃ© H": 213,
+          "Weiner2014 AEG40": 213,
+          "Weiner2014 SEG25": 212,
+          "WinfreeYYb BO_T": 210,
+          "Weiner2014 HEG41": 206,
+          "WinfreeYYe anc": 204,
+          "Weiner2014 HEG17": 203,
+          "Weiner2014 SEG37": 201,
+          "WinfreeYYe pen": 199,
+          "LeBuhnYY Stag's Leap": 199,
+          "Weiner2014 SEG36": 199,
+          "Weiner2014 HEG23": 196,
+          "WinfreeYYa BO_T": 194,
+          "Thompson2018 Verbascum": 194,
+          "Weiner2014 HEG42": 194,
+          "Weiner2014 AEG43": 193,
+          "Weiner2014 AEG15": 193,
+          "WinfreeYYe lee": 191,
+          "Weiner2014 AEG33": 189,
+          "WinfreeYYe bra": 189,
+          "WinfreeYYb DR_C": 188,
+          "Weiner2014 HEG02": 183,
+          "Weiner2014 AEG29": 182,
+          "Weiner2014 SEG38": 182,
+          "Weiner2014 SEG33": 181,
+          "WinfreeYYb RO_C": 181,
+          "LeBuhnYY Hudson": 180,
+          "WinfreeYYa MA_T": 179,
+          "Simanonok2014 4": 177,
+          "WinfreeYYb UR_C": 177,
+          "Weiner2014 SEG3": 176,
+          "Vazquez2003 Cerro LÃ³pez": 175,
+          "Vazquez2003 Arroyo Goye": 174,
+          "Burkle2013a MCW": 172,
+          "WinfreeYYa FH_C": 170,
+          "Vazquez2003 Llao Llao": 168,
+          "Weiner2014 HEG34": 168,
+          "Weiner2014 HEG20": 167,
+          "WinfreeYYa MU_C": 166,
+          "Weiner2014 SEG6": 165,
+          "Weiner2014 AEG20": 165,
+          "Weiner2014 AEG4": 165,
+          "Weiner2014 HEG43": 162,
+          "Weiner2014 HEG15": 159,
+          "WinfreeYYe lit": 159,
+          "WinfreeYYe bri": 159,
+          "Thompson2018 Kummerowia": 158,
+          "Weiner2014 HEG46": 157,
+          "Fruend2010 Wtdb": 156,
+          "Weiner2014 AEG28": 152,
+          "WinfreeYYa RO_T": 151,
+          "Weiner2014 HEG19": 150,
+          "WinfreeYYa PU_T": 149,
+          "WinfreeYYa DR_C": 149,
+          "Weiner2014 SEG28": 149,
+          "Weiner2014 SEG39": 148,
+          "Weiner2014 HEG11": 146,
+          "Vazquez2003 QuetrihuÃ© NH": 144,
+          "LeBuhnYY Lake Hennessey": 144,
+          "WinfreeYYf AX": 142,
+          "WinfreeYYa AB_T": 140,
+          "Weiner2014 SEG17": 139,
+          "WinfreeYYb BW_C": 138,
+          "Weiner2014 HEG07": 138,
+          "WinfreeYYa DF_T": 137,
+          "Weiner2014 HEG2": 136,
+          "Weiner2014 HEG33": 135,
+          "WinfreeYYe pea": 134,
+          "Weiner2014 SEG26": 132,
+          "WinfreeYYa AL_T": 132,
+          "WinfreeYYe mapa": 132,
+          "Simanonok2014 1": 131,
+          "Weiner2014 HEG08": 130,
+          "WinfreeYYb UR_T": 127,
+          "Weiner2014 HEG49": 126,
+          "WinfreeYYb ME_T": 125,
+          "Weiner2014 AEG34": 122,
+          "Weiner2014 SEG35": 121,
+          "Weiner2014 SEG40": 121,
+          "Fruend2010 Wretz": 120,
+          "WinfreeYYd D&R Greenway": 120,
+          "Fruend2010 Whubn": 118,
+          "Weiner2014 AEG32": 116,
+          "Weiner2014 SEG49": 116,
+          "Weiner2014 SEG31": 116,
+          "Fruend2010 F5": 115,
+          "WinfreeYYb AB_C": 114,
+          "Fruend2010 F8": 113,
+          "Burkle2013a BDPR": 112,
+          "Simanonok2014 17": 112,
+          "LeBuhnYY Quintessa": 109,
+          "Fruend2010 Wstatt13": 108,
+          "Fruend2010 Wtw": 106,
+          "WinfreeYYe mapb": 105,
+          "Weiner2014 AEG30": 103,
+          "Fruend2010 Wx": 102,
+          "Weiner2014 HEG21": 102,
+          "Weiner2014 AEG13": 101,
+          "Fruend2010 WthÌ_": 101,
+          "Burkle2012 Shaw Snake": 100,
+          "Winfree2014b baldpate": 100,
+          "Weiner2014 HEG37": 99,
+          "WinfreeYYa AB_C": 98,
+          "Weiner2014 SEG8": 98,
+          "Weiner2014 SEG9": 97,
+          "Fruend2010 F1": 95,
+          "Weiner2014 AEG49": 95,
+          "Burkle2012 Tyson": 92,
+          "Fruend2010 W12": 92,
+          "WinfreeYYa SH_C": 91,
+          "Burkle2012 Shaw Hawk": 90,
+          "WinfreeYYe del": 88,
+          "Vazquez2003 Mascardi H": 87,
+          "Weiner2014 HEG50": 87,
+          "Weiner2014 SEG11": 87,
+          "Weiner2014 SEG43": 87,
+          "Weiner2014 HEG39": 87,
+          "WinfreeYYa AL_C": 86,
+          "Weiner2014 SEG24": 85,
+          "Burkle2013a Gill": 85,
+          "Weiner2014 AEG46": 83,
+          "Burkle2013a BDCG": 83,
+          "Fruend2010 F11": 82,
+          "Weiner2014 SEG22": 81,
+          "WinfreeYYf IW": 81,
+          "Fruend2010 F7": 80,
+          "Weiner2014 AEG31": 80,
+          "Thompson2018 Lespedeza": 78,
+          "WinfreeYYa UR_T": 78,
+          "Weiner2014 SEG48": 77,
+          "Fruend2010 Fy": 77,
+          "Burkle2012 Goose Glade": 76,
+          "WinfreeYYa RO_C": 76,
+          "WinfreeYYa PU_C": 75,
+          "Fruend2010 F10": 75,
+          "Burkle2013a FOX": 75,
+          "Fruend2010 Wthei": 75,
+          "Simanonok2014 8": 74,
+          "Simanonok2014 15": 72,
+          "Simanonok2014 14": 72,
+          "Weiner2014 HEG36": 69,
+          "Weiner2014 HEG3": 68,
+          "Thompson2018 Bunker": 68,
+          "Fruend2010 W13": 67,
+          "Fruend2010 Fx": 67,
+          "Weiner2014 SEG29": 67,
+          "WinfreeYYa UR_C": 67,
+          "Weiner2014 SEG2": 66,
+          "Fruend2010 W15": 65,
+          "Burkle2013a WRV": 65,
+          "Fruend2010 W2": 65,
+          "Fruend2010 F6": 63,
+          "WinfreeYYa DF_C": 62,
+          "Simanonok2014 9": 59,
+          "Fruend2010 Fosn": 59,
+          "Burkle2013a SUM": 58,
+          "Weiner2014 SEG42": 58,
+          "Weiner2014 HEG10": 55,
+          "Weiner2014 HEG30": 55,
+          "WinfreeYYa HP_C": 52,
+          "Weiner2014 HEG27": 52,
+          "Weiner2014 HEG26": 51,
+          "Weiner2014 SEG7": 50,
+          "Fruend2010 W7n": 50,
+          "Simanonok2014 5": 50,
+          "Burkle2013a P20": 49,
+          "Weiner2014 SEG20": 49,
+          "Burkle2012 Shaw Turtle": 48,
+          "Fruend2010 W14": 48,
+          "Weiner2014 HEG38": 46,
+          "Weiner2014 HEG9": 46,
+          "Simanonok2014 2": 45,
+          "Weiner2014 SEG41": 42,
+          "Simanonok2014 16": 41,
+          "Weiner2014 SEG4": 39,
+          "Burkle2012 Valley View sm": 39,
+          "Burkle2013a Six": 38,
+          "Weiner2014 SEG1": 38,
+          "Burkle2013a Bb": 37,
+          "Thompson2018 Shaw": 37,
+          "Simanonok2014 7": 36,
+          "WinfreeYYa RL_C": 36,
+          "Burkle2013a DOG": 35,
+          "Weiner2014 SEG44": 35,
+          "Fruend2010 Wtab": 35,
+          "WinfreeYYb MA_C": 34,
+          "Simanonok2014 12": 33,
+          "Burkle2013a T90": 32,
+          "WinfreeYYa BW_C": 32,
+          "Weiner2014 SEG46": 31,
+          "Weiner2014 SEG14": 31,
+          "Simanonok2014 10": 30,
+          "WinfreeYYa MA_C": 29,
+          "Simanonok2014 6": 27,
+          "Weiner2014 SEG19": 26,
+          "Weiner2014 SEG32": 25,
+          "Weiner2014 SEG45": 25,
+          "Fruend2010 Whub": 21,
+          "Weiner2014 HEG05": 20,
+          "Fruend2010 Foschl": 20,
+          "Burkle2012 Shaw Cute": 20,
+          "Fruend2010 F2": 18,
+          "Winfree2014b sour": 18,
+          "Winfree2014b hunt": 16,
+          "Simanonok2014 3": 16,
+          "Simanonok2014 13": 14,
+          "Weiner2014 HEG4": 14,
+          "Weiner2014 SEG30": 14,
+          "Burkle2013a BRC": 13,
+          "Fruend2010 W10": 10,
+          "WinfreeYYa BO_C": 9,
+          "Weiner2014 SEG16": 9,
+          "Weiner2014 HEG14": 6,
+          "Fruend2010 F4": 6,
+          "Weiner2014 SEG23": 5,
+          "Fruend2010 F14": 4,
+          "Weiner2014 SEG15": 3,
+          "WinfreeYYb BO_C": 3,
+          "Burkle2012 Valley View smaller": 2,
+          "Fruend2010 W6": 2
+        },
+        "literal_plant_binomial_rows": 89692,
+        "literal_visitor_binomial_rows": 73492,
+        "site_date_and_both_literal_name_rows": 70238,
+        "tube_join_rows": 20035
+      },
+      "all_literal_labels_site_year": {
+        "eligible_windows": 119,
+        "panels": {
+          "broad": {
+            "cells": 56,
+            "study_labels": 5,
+            "visitor_labels_not_verified_bees": 45,
+            "plant_species": 38,
+            "plant_genera": 30,
+            "distinct_pairs": 301
+          },
+          "common_background": {
+            "cells": 46,
+            "study_labels": 3,
+            "visitor_labels_not_verified_bees": 37,
+            "plant_species": 30,
+            "plant_genera": 23,
+            "distinct_pairs": 287
+          }
+        }
+      },
+      "exclude_exact_doi_overlaps_site_year": {
+        "eligible_windows": 114,
+        "panels": {
+          "broad": {
+            "cells": 53,
+            "study_labels": 4,
+            "visitor_labels_not_verified_bees": 44,
+            "plant_species": 37,
+            "plant_genera": 29,
+            "distinct_pairs": 295
+          },
+          "common_background": {
+            "cells": 43,
+            "study_labels": 2,
+            "visitor_labels_not_verified_bees": 36,
+            "plant_species": 29,
+            "plant_genera": 22,
+            "distinct_pairs": 281
+          }
+        }
+      },
+      "separate_temporal_site_year_fortnight_diagnostic": {
+        "eligible_windows": 75,
+        "panels": {
+          "broad": {
+            "cells": 7,
+            "study_labels": 3,
+            "visitor_labels_not_verified_bees": 6,
+            "plant_species": 26,
+            "plant_genera": 24,
+            "distinct_pairs": 121
+          },
+          "common_background": {
+            "cells": 2,
+            "study_labels": 1,
+            "visitor_labels_not_verified_bees": 2,
+            "plant_species": 15,
+            "plant_genera": 14,
+            "distinct_pairs": 78
+          }
+        }
+      },
+      "temporal_scope_exclude_exact_doi_overlaps": {
+        "eligible_windows": 66,
+        "panels": {
+          "broad": {
+            "cells": 6,
+            "study_labels": 2,
+            "visitor_labels_not_verified_bees": 5,
+            "plant_species": 24,
+            "plant_genera": 22,
+            "distinct_pairs": 118
+          },
+          "common_background": {
+            "cells": 2,
+            "study_labels": 1,
+            "visitor_labels_not_verified_bees": 2,
+            "plant_species": 15,
+            "plant_genera": 14,
+            "distinct_pairs": 78
+          }
+        }
+      },
+      "doi_resolved_nonoverlap_site_year": {
+        "eligible_windows": 110,
+        "panels": {
+          "broad": {
+            "cells": 53,
+            "study_labels": 4,
+            "visitor_labels_not_verified_bees": 44,
+            "plant_species": 37,
+            "plant_genera": 29,
+            "distinct_pairs": 295
+          },
+          "common_background": {
+            "cells": 43,
+            "study_labels": 2,
+            "visitor_labels_not_verified_bees": 36,
+            "plant_species": 29,
+            "plant_genera": 22,
+            "distinct_pairs": 281
+          }
+        }
+      },
+      "doi_resolved_nonoverlap_fortnight": {
+        "eligible_windows": 65,
+        "panels": {
+          "broad": {
+            "cells": 6,
+            "study_labels": 2,
+            "visitor_labels_not_verified_bees": 5,
+            "plant_species": 24,
+            "plant_genera": 22,
+            "distinct_pairs": 118
+          },
+          "common_background": {
+            "cells": 2,
+            "study_labels": 1,
+            "visitor_labels_not_verified_bees": 2,
+            "plant_species": 15,
+            "plant_genera": 14,
+            "distinct_pairs": 78
+          }
+        }
+      },
+      "tube_join_rows_by_study": {
+        "Weiner2014": 9641,
+        "Benadi2014": 1962,
+        "CaraDonnaYY": 1845,
+        "CaraDonna2017": 1625,
+        "Fruend2010": 891,
+        "Fang2016": 862,
+        "Alarcon2008": 640,
+        "Burkle2012": 574,
+        "Petanidou2008": 455,
+        "Heil2018": 424,
+        "Thompson2018": 382,
+        "ResascoYY": 327,
+        "LeBuhnYY": 213,
+        "Simanonok2014": 60,
+        "Burkle2013a": 50,
+        "Burkle2013b": 35,
+        "Vazquez2003": 34,
+        "Kaiser-Bunbury2017": 15
+      },
+      "not_certified_bee_taxonomy_or_provenance_groups": true,
+      "no_effect_or_source_admission": true
+    },
+    "aggregation_key_code_lines": [],
+    "aggregation_code_identifiers": [
+      "NODF",
+      "NODFc",
+      "Var1",
+      "allSites",
+      "cdate",
+      "connectance",
+      "freq",
+      "higher",
+      "largestgrain",
+      "link.cov",
+      "lower",
+      "maxNODF",
+      "plan.cov",
+      "plant.species",
+      "poll.cov",
+      "pollinator.species",
+      "sSite",
+      "sgrain",
+      "sgrainID",
+      "study"
+    ]
+  }
+}
