@@ -32,9 +32,24 @@ def source():
     url=API+"datasets/"+quote("doi:"+DOI,safe="")
     j,h=meta(url);assert j["identifier"].casefold()=="doi:"+DOI
     vs,vh=meta(url+"/versions")
-    c=[x for x in vs["_embedded"]["stash:versions"] if str(x.get("publicationDate","")).startswith(DATE)]
-    if len(c)!=1:raise ValueError("published-date version not uniquely identified")
-    v=c[0];href=v["_links"]["self"]["href"];assert re.fullmatch(r"/api/v2/versions/[0-9]+",href)
+    versions=vs["_embedded"]["stash:versions"]
+    summary=[{"version_number":x.get("versionNumber"),"publication_date":x.get("publicationDate"),
+       "self":x.get("_links",{}).get("self",{}).get("href")} for x in versions]
+    current=j.get("_links",{}).get("stash:version",{}).get("href")
+    print("AG_SCHWARZ_VERSION_SCHEMA",json.dumps({"publisher_page_date":DATE,
+          "dataset_publication_date":j.get("publicationDate"),"current_link":current,"versions":summary}),flush=True)
+    c=[x for x in versions if str(x.get("publicationDate","")).startswith(DATE)]
+    if len(c)==1:
+        v=c[0];selection="unique_publisher_page_date"
+    else:
+        # Date alone failed in the first intake, before any source values.
+        # Use only the repository's explicitly linked canonical version.
+        # Do not choose from arbitrary neighboring dates or fabricate ID.
+        assert isinstance(current,str) and re.fullmatch(r"/api/v2/versions/[0-9]+",current)
+        cand=[x for x in versions if x.get("_links",{}).get("self",{}).get("href")==current]
+        assert len(cand)==1
+        v=cand[0];selection="canonical_dataset_version_when_page_date_ambiguous"
+    href=v["_links"]["self"]["href"];assert re.fullmatch(r"/api/v2/versions/[0-9]+",href)
     vid=href.rsplit("/",1)[-1];fl,fh=meta(API+"versions/"+vid+"/files?per_page=100")
     files=[{k:f.get(k) for k in ("path","size","digest","digestType","status")} for f in fl["_embedded"]["stash:files"]]
     assert len(files)==len(FILES) and {Path(x["path"]).name for x in files}==FILES
@@ -53,7 +68,7 @@ def source():
         assert kind in {"md5","sha1","sha256","sha512"} and len(b)==int(f["size"])
         assert hashlib.new(kind,b).hexdigest()==str(f["digest"]).casefold()
         checks[n]=sha(b)
-    return d,{"doi":DOI,"publication_date":DATE,"title":j.get("title"),"license":j.get("license"),
+    return d,{"doi":DOI,"publisher_page_date":DATE,"version_publication_date":v.get("publicationDate"),"version_selection":selection,"version_inventory":summary,"title":j.get("title"),"license":j.get("license"),
        "version_id":vid,"version":v.get("versionNumber"),"metadata_sha256":h,
        "versions_metadata_sha256":vh,"files_metadata_sha256":fh,"files":files,
        "archive_sha256":sha(raw),"member_sha256":checks}
