@@ -1,0 +1,236 @@
+{
+  "run": 47307363207,
+  "job": 144953658090,
+  "head": "0b56d2c0014a1df6c1c9ebee9a92e3e3b08e1419",
+  "artifact_digest_reported": "738d985937c5321617c221fb9aaf801de561909b0ab9a42686e376735e147911",
+  "result": {
+    "source_audit": {
+      "original_all_WCVP_name_rows": 1448984,
+      "strict_NHM_names_exact_WCVP_accepted": 23057,
+      "NHM_names_WCVP_accepted_ambiguous": 1,
+      "original_all_WCVP_distribution_rows": 1995338,
+      "matched_extinct_doubtful_unknown_or_missing_excluded": 582,
+      "regional_native_taxon_incidence": 200563,
+      "source_non_native_explicitly_introduced": 65831,
+      "global_TDWG3_regions_with_source_native_trait_taxa": 366,
+      "globally_unique_accepted_NHM_source_native_species": 23021
+    },
+    "numeric_tubes": 11252,
+    "original_state_replay": 10685,
+    "native_regions": 318,
+    "native_carrier_species": 10663,
+    "network_source_pins": {
+      "Interaction_data.csv.gz": {
+        "sha256": "cde17692dc66946002e19026433d9db429357d28873a369d884941f71131db61",
+        "expected_sha256": "cde17692dc66946002e19026433d9db429357d28873a369d884941f71131db61",
+        "bytes": 2374060,
+        "git_blob": "6e639d4af81feee76eefa6804622f8b901c39feb"
+      },
+      "Metadata.csv": {
+        "sha256": "adb396f31e7e7e3257425872b92d56c1051ca05849c6228a39675a71364d4833",
+        "expected_sha256": "adb396f31e7e7e3257425872b92d56c1051ca05849c6228a39675a71364d4833",
+        "bytes": 28483,
+        "git_blob": "f9708e2f2b142ab2437a8be9d16e33aaefdef0ed"
+      }
+    },
+    "original_network_rows": 623476,
+    "same_network_source_as_FD": true,
+    "same_comparison_units_or_independent_replication": false,
+    "source_scope": {
+      "validation_studies": 34,
+      "discovery_studies": 18,
+      "provenance_components": 26
+    },
+    "panels": {
+      "validation": {
+        "broad_frame": {
+          "support": {
+            "cells": 139,
+            "studies": 17,
+            "groups": 10,
+            "receivers": 42,
+            "receiver_genera": 12,
+            "carrier_species": 93,
+            "carrier_genera": 65,
+            "unique_pairs": 1233,
+            "pair_rows": 3238,
+            "same_genus_pair_rows": 75,
+            "same_family_pair_rows": 781,
+            "site_year_windows": 318
+          },
+          "flow": {
+            "bee_event_rows": 439035,
+            "bee_receivers": 512,
+            "plant_name_collisions": 0,
+            "tube_covered_event_rows": 392506,
+            "tube_covered_plant_species": 225,
+            "eligible_sites_tube_scope": 340,
+            "receiver_study_cells": 1256,
+            "fewer_than_four_windows": 929,
+            "fewer_than_three_variable_carriers": 186,
+            "below_80pct_geo_coverage": 2
+          },
+          "status": "insufficient_support",
+          "models": {}
+        },
+        "common_background_frame": {
+          "support": {
+            "cells": 128,
+            "studies": 17,
+            "groups": 10,
+            "receivers": 41,
+            "receiver_genera": 11,
+            "carrier_species": 89,
+            "carrier_genera": 63,
+            "unique_pairs": 1158,
+            "pair_rows": 2938,
+            "same_genus_pair_rows": 62,
+            "same_family_pair_rows": 696,
+            "site_year_windows": 318
+          },
+          "flow": {
+            "bee_event_rows": 439035,
+            "bee_receivers": 512,
+            "plant_name_collisions": 0,
+            "tube_covered_event_rows": 392506,
+            "tube_covered_plant_species": 225,
+            "eligible_sites_tube_scope": 340,
+            "receiver_study_cells": 1256,
+            "fewer_than_four_windows": 929,
+            "fewer_than_three_variable_carriers": 186,
+            "fewer_than_three_variable_background_carriers": 11,
+            "below_80pct_geo_coverage": 2
+          },
+          "status": "insufficient_support",
+          "models": {}
+        }
+      },
+      "validation_excluding_discovery_linked": {
+        "broad_frame": {
+          "support": {
+            "cells": 119,
+            "studies": 12,
+            "groups": 9,
+            "receivers": 42,
+            "receiver_genera": 12,
+            "carrier_species": 87,
+            "carrier_genera": 61,
+            "unique_pairs": 1189,
+            "pair_rows": 2987,
+            "same_genus_pair_rows": 71,
+            "same_family_pair_rows": 720,
+            "site_year_windows": 250
+          },
+          "flow": {
+            "bee_event_rows": 439035,
+            "bee_receivers": 512,
+            "plant_name_collisions": 0,
+            "tube_covered_event_rows": 388949,
+            "tube_covered_plant_species": 214,
+            "eligible_sites_tube_scope": 270,
+            "receiver_study_cells": 1020,
+            "fewer_than_four_windows": 745,
+            "fewer_than_three_variable_carriers": 154,
+            "below_80pct_geo_coverage": 2
+          },
+          "status": "insufficient_support",
+          "models": {}
+        },
+        "common_background_frame": {
+          "support": {
+            "cells": 109,
+            "studies": 12,
+            "groups": 9,
+            "receivers": 41,
+            "receiver_genera": 11,
+            "carrier_species": 85,
+            "carrier_genera": 60,
+            "unique_pairs": 1121,
+            "pair_rows": 2717,
+            "same_genus_pair_rows": 59,
+            "same_family_pair_rows": 641,
+            "site_year_windows": 250
+          },
+          "flow": {
+            "bee_event_rows": 439035,
+            "bee_receivers": 512,
+            "plant_name_collisions": 0,
+            "tube_covered_event_rows": 388949,
+            "tube_covered_plant_species": 214,
+            "eligible_sites_tube_scope": 270,
+            "receiver_study_cells": 1020,
+            "fewer_than_four_windows": 745,
+            "fewer_than_three_variable_carriers": 154,
+            "fewer_than_three_variable_background_carriers": 10,
+            "below_80pct_geo_coverage": 2
+          },
+          "status": "insufficient_support",
+          "models": {}
+        }
+      },
+      "discovery": {
+        "broad_frame": {
+          "support": {
+            "cells": 5,
+            "studies": 3,
+            "groups": 3,
+            "receivers": 3,
+            "receiver_genera": 2,
+            "carrier_species": 14,
+            "carrier_genera": 11,
+            "unique_pairs": 29,
+            "pair_rows": 36,
+            "same_genus_pair_rows": 3,
+            "same_family_pair_rows": 15,
+            "site_year_windows": 20
+          },
+          "flow": {
+            "bee_event_rows": 45258,
+            "bee_receivers": 498,
+            "plant_name_collisions": 0,
+            "tube_covered_event_rows": 8765,
+            "tube_covered_plant_species": 131,
+            "eligible_sites_tube_scope": 26,
+            "receiver_study_cells": 166,
+            "fewer_than_four_windows": 145,
+            "fewer_than_three_variable_carriers": 16
+          },
+          "status": "insufficient_support",
+          "models": {}
+        },
+        "common_background_frame": {
+          "support": {
+            "cells": 3,
+            "studies": 2,
+            "groups": 2,
+            "receivers": 2,
+            "receiver_genera": 2,
+            "carrier_species": 7,
+            "carrier_genera": 6,
+            "unique_pairs": 13,
+            "pair_rows": 19,
+            "same_genus_pair_rows": 0,
+            "same_family_pair_rows": 4,
+            "site_year_windows": 16
+          },
+          "flow": {
+            "bee_event_rows": 45258,
+            "bee_receivers": 498,
+            "plant_name_collisions": 0,
+            "tube_covered_event_rows": 8765,
+            "tube_covered_plant_species": 131,
+            "eligible_sites_tube_scope": 26,
+            "receiver_study_cells": 166,
+            "fewer_than_four_windows": 145,
+            "fewer_than_three_variable_carriers": 16,
+            "fewer_than_three_variable_background_carriers": 2
+          },
+          "status": "insufficient_support",
+          "models": {}
+        }
+      }
+    },
+    "no_actual_flowering_availability_or_effective_pollination_claim": true,
+    "raw_rows_exported": false
+  }
+}
