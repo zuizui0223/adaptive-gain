@@ -1,0 +1,52 @@
+name: Fixed diversity whole-table order extrema
+on:
+  pull_request:
+    paths:
+      - 'research/floral_order_allocation/cycles.py'
+      - 'research/floral_order_allocation/extrema.py'
+      - '.github/workflows/floral-order-extrema.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.16.3
+      - name: Restore pinned Stage153
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --location --silent --show-error --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/zuizui0223/adaptive-gain/actions/artifacts/15802346670/zip" -o source.zip
+      - run: python -u research/floral_order_allocation/cycles.py source.zip derived
+      - run: python -u research/floral_order_allocation/extrema.py source.zip derived
+      - name: Check local numerical anchors
+        run: |
+          python - <<'PY'
+          import json
+          a=json.load(open('derived/results.json'))
+          b=json.load(open('derived/extrema.json'))
+          assert a['cycle_counts']=={'4':1790,'6':7063,'8':14058}
+          assert a['results']['all']['all']['moves']==270
+          assert a['results']['all']['all']['class']['nonzero']==214
+          assert a['results']['all']['strict']['moves']==6
+          for k,n,w in [('class',38,.002409924708846992),('species',9,.00017448974721979196)]:
+              z=b['results'][k]
+              assert z['both_optimal']==81 and z['regions_nonzero']==n
+              assert abs(z['mean_width']-w)<1e-10
+              assert z['max_abs_always_both_change']<1e-12 and z['max_abs_ceiling_change']<1e-12
+          print('FIXED_DIVERSITY_EXTREMA_REPLAY_PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: floral-order-extrema
+          path: derived/
+          if-no-files-found: error
