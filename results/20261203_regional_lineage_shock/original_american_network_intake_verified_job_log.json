@@ -1,0 +1,596 @@
+{
+  "run": 47502736897,
+  "job": 145620176734,
+  "head": "9f173ded73e3986ea305ce99354beaacb2bceeb1",
+  "artifact_digest_reported": "f3d89a54b5d5bf0a27aa6e146e28563574c9574b966db68975b493caca91883d",
+  "result": {
+    "scope": "source identity, original table schema, literal trait-name coverage only",
+    "numeric_tube_species": 11252,
+    "parent_metadata_pin": {
+      "sha256": "adb396f31e7e7e3257425872b92d56c1051ca05849c6228a39675a71364d4833",
+      "expected_sha256": "adb396f31e7e7e3257425872b92d56c1051ca05849c6228a39675a71364d4833",
+      "bytes": 28483,
+      "git_blob": "f9708e2f2b142ab2437a8be9d16e33aaefdef0ed"
+    },
+    "sources": {
+      "roswell": {
+        "status": "source_audited",
+        "source": {
+          "status": "publisher_files_verified",
+          "doi": "10.5061/dryad.c3rr6q1",
+          "title": "Data from: Male and female bees show large differences in floral preference",
+          "license": "https://spdx.org/licenses/CC0-1.0.html",
+          "version_id": "73793",
+          "version_date": "2020-07-21",
+          "version_inventory": [
+            {
+              "version": 1,
+              "date": "2019-04-26",
+              "self": "/api/v2/versions/26100"
+            },
+            {
+              "version": 2,
+              "date": "2019-04-24",
+              "self": "/api/v2/versions/64094"
+            },
+            {
+              "version": 3,
+              "date": "2020-07-21",
+              "self": "/api/v2/versions/73793"
+            }
+          ],
+          "metadata_sha256": "3f2f62747503c44fec3aa84df9f9710e714597a581e4744627c3d5a10034ab0c",
+          "versions_metadata_sha256": "c4debe9b05474eec5d9d85eb5c51532d7c65b986b712c998974484651266486c",
+          "files_metadata_sha256": "9c298c0c1178c23954cca7cb24660534b1d836c1cf178602fb0ba548fcadad88",
+          "archive_sha256": "577e5901ae3ed8e8067590fba9f6df66194aa46ffb6aaf3501b7318ece10d71b",
+          "publisher_member_sha256": {
+            "Roswell_etal_2019_PLoSOne_Data.zip": "e6be9d488e353c8317d57bc99eb74307015740bc74b67646e6526e2528b0285e"
+          },
+          "files": [
+            {
+              "path": "Roswell_etal_2019_PLoSOne_Data.zip",
+              "size": 254599,
+              "digest": "e6be9d488e353c8317d57bc99eb74307015740bc74b67646e6526e2528b0285e",
+              "digestType": "sha-256",
+              "status": "created"
+            }
+          ]
+        },
+        "inner_file_inventory": [
+          {
+            "file": "._2016_male_bee_dataset.csv",
+            "bytes": 224,
+            "sha256": "9818c0511f973696c4bd3b296b3a5b3c298106a5f00c9ac8f13aff4df2c19676"
+          },
+          {
+            "file": "._GLMM_sex.R",
+            "bytes": 224,
+            "sha256": "9818c0511f973696c4bd3b296b3a5b3c298106a5f00c9ac8f13aff4df2c19676"
+          },
+          {
+            "file": "._MH_null-2.R",
+            "bytes": 224,
+            "sha256": "9818c0511f973696c4bd3b296b3a5b3c298106a5f00c9ac8f13aff4df2c19676"
+          },
+          {
+            "file": "._MH_null.R",
+            "bytes": 224,
+            "sha256": "9818c0511f973696c4bd3b296b3a5b3c298106a5f00c9ac8f13aff4df2c19676"
+          },
+          {
+            "file": "._Roswell_etal_2019_PLoSOne_Data",
+            "bytes": 224,
+            "sha256": "9818c0511f973696c4bd3b296b3a5b3c298106a5f00c9ac8f13aff4df2c19676"
+          },
+          {
+            "file": "._Roswell_etal_2019_PLoSOne_README.txt",
+            "bytes": 285,
+            "sha256": "8f86caca41b9ba126546637ec62ae085d24c9bd8c6ff6204602343db69c2310c"
+          },
+          {
+            "file": "._Xerces_report-2.R",
+            "bytes": 224,
+            "sha256": "9818c0511f973696c4bd3b296b3a5b3c298106a5f00c9ac8f13aff4df2c19676"
+          },
+          {
+            "file": "._Xerces_report.R",
+            "bytes": 224,
+            "sha256": "9818c0511f973696c4bd3b296b3a5b3c298106a5f00c9ac8f13aff4df2c19676"
+          },
+          {
+            "file": "._binomsimpleCap.R",
+            "bytes": 224,
+            "sha256": "9818c0511f973696c4bd3b296b3a5b3c298106a5f00c9ac8f13aff4df2c19676"
+          },
+          {
+            "file": "._ggCaterpillar.R",
+            "bytes": 224,
+            "sha256": "9818c0511f973696c4bd3b296b3a5b3c298106a5f00c9ac8f13aff4df2c19676"
+          },
+          {
+            "file": "._inferencetime.R",
+            "bytes": 224,
+            "sha256": "9818c0511f973696c4bd3b296b3a5b3c298106a5f00c9ac8f13aff4df2c19676"
+          },
+          {
+            "file": "._nectarcleanup.csv",
+            "bytes": 370,
+            "sha256": "f85b47623fca4d25f84d3a5ae11bc7ca8e663f136c1462459849b2f0844a9791"
+          },
+          {
+            "file": "._test_if_no_nectar_means_female.R",
+            "bytes": 224,
+            "sha256": "9818c0511f973696c4bd3b296b3a5b3c298106a5f00c9ac8f13aff4df2c19676"
+          },
+          {
+            "file": "2016_male_bee_dataset.csv",
+            "bytes": 4879178,
+            "sha256": "fc8cef0b34273c437f401d56e1fd37889d8cc77da5f1208e13173bd7b741230e"
+          },
+          {
+            "file": "GLMM_sex.R",
+            "bytes": 15210,
+            "sha256": "5cd4b131e9fcf64b3705afde3911631fea47ed67cb9998d285fda5c20ae6a75b"
+          },
+          {
+            "file": "MH_null-2.R",
+            "bytes": 6013,
+            "sha256": "000f0bc4d703a79a4e3f61b427f1f44e8455fa6893dcfeac654695cb6db07ca5"
+          },
+          {
+            "file": "MH_null.R",
+            "bytes": 5855,
+            "sha256": "d8dd3c62b64900af39c2f57f3a92d9e0c391dddbce55cfe23aaa89e78156b075"
+          },
+          {
+            "file": "Roswell_etal_2019_PLoSOne_README.txt",
+            "bytes": 6946,
+            "sha256": "140b168e82a2d080bee4d7279ed9f5a0740a26c9aa2b19d3c7fe3d973737f9a2"
+          },
+          {
+            "file": "Xerces_report-2.R",
+            "bytes": 14799,
+            "sha256": "07688be87758cc2c5a5ca471efb2d5f2641937c0fb7da13823427d5de8a44c7b"
+          },
+          {
+            "file": "Xerces_report.R",
+            "bytes": 14314,
+            "sha256": "cf922482dfc42f195ca68526eb023309a34e0ea647d71c89b183b847e32d5b22"
+          },
+          {
+            "file": "binomsimpleCap.R",
+            "bytes": 192,
+            "sha256": "6cabd2c45b0f4db910bac94adb3f0d8a79ccec4d0c41eccf2812c7dbea711939"
+          },
+          {
+            "file": "ggCaterpillar.R",
+            "bytes": 6067,
+            "sha256": "e6fdaab6f5de5f004bd15c96eaf87df5570b79dcadd49bb5965f331a480aadb5"
+          },
+          {
+            "file": "inferencetime.R",
+            "bytes": 5736,
+            "sha256": "d4a05d0280d9f17049a7aa8cdc8af9754a101f1d43775226f0cf50e8998e8756"
+          },
+          {
+            "file": "nectarcleanup.csv",
+            "bytes": 4824,
+            "sha256": "59bebf3732b0b693cb75c16d016b2ecc4b5f47105e10718a3c73fce14498ab37"
+          },
+          {
+            "file": "test_if_no_nectar_means_female.R",
+            "bytes": 800,
+            "sha256": "2a35ed6029c56df641e879e82ffcc331173b0bbaf5f27b6f6e0acdd32100b187"
+          }
+        ],
+        "documentation": [],
+        "tables": {
+          "2016_male_bee_dataset.csv": {
+            "sha256": "fc8cef0b34273c437f401d56e1fd37889d8cc77da5f1208e13173bd7b741230e",
+            "encoding": "utf-8-sig",
+            "schema": {
+              "rows": 20441,
+              "headers": [
+                "uniqueID",
+                "bee_sex",
+                "bee_genus",
+                "bee_species",
+                "bee",
+                "plant_code",
+                "plant_species",
+                "plant_genus",
+                "plant_family",
+                "sociality",
+                "site",
+                "sampling_round",
+                "sday",
+                "boutstart",
+                "boutend",
+                "keep",
+                "det",
+                "Bombus",
+                "latitude",
+                "longitude",
+                "basicID",
+                "bee_family"
+              ],
+              "nonempty": {
+                "uniqueID": 20441,
+                "bee_sex": 20438,
+                "bee_genus": 20441,
+                "bee_species": 20441,
+                "bee": 20441,
+                "plant_code": 20441,
+                "plant_species": 20441,
+                "plant_genus": 20441,
+                "plant_family": 20441,
+                "sociality": 20441,
+                "site": 20441,
+                "sampling_round": 20441,
+                "sday": 20441,
+                "boutstart": 20441,
+                "boutend": 20441,
+                "keep": 20441,
+                "det": 20441,
+                "Bombus": 20441,
+                "latitude": 20441,
+                "longitude": 20441,
+                "basicID": 36,
+                "bee_family": 20441
+              }
+            },
+            "inventory": {
+              "name_column_candidates": {
+                "bee_genus": {
+                  "literal_binomial_rows": 0,
+                  "unique_literal_names": 0,
+                  "NHM_tube_matched_rows": 0,
+                  "NHM_tube_matched_names": 0
+                },
+                "bee_species": {
+                  "literal_binomial_rows": 1996,
+                  "unique_literal_names": 3,
+                  "NHM_tube_matched_rows": 0,
+                  "NHM_tube_matched_names": 0
+                },
+                "bee": {
+                  "literal_binomial_rows": 18445,
+                  "unique_literal_names": 157,
+                  "NHM_tube_matched_rows": 0,
+                  "NHM_tube_matched_names": 0
+                },
+                "plant_code": {
+                  "literal_binomial_rows": 0,
+                  "unique_literal_names": 0,
+                  "NHM_tube_matched_rows": 0,
+                  "NHM_tube_matched_names": 0
+                },
+                "plant_species": {
+                  "literal_binomial_rows": 179,
+                  "unique_literal_names": 1,
+                  "NHM_tube_matched_rows": 0,
+                  "NHM_tube_matched_names": 0
+                },
+                "plant_genus": {
+                  "literal_binomial_rows": 0,
+                  "unique_literal_names": 0,
+                  "NHM_tube_matched_rows": 0,
+                  "NHM_tube_matched_names": 0
+                }
+              },
+              "sampling_field_inventory": {
+                "site": {
+                  "unique": 8,
+                  "nonempty": 20441
+                },
+                "sampling_round": {
+                  "unique": 6,
+                  "nonempty": 20441
+                }
+              }
+            }
+          }
+        },
+        "parent_DOI_exact_overlap": false,
+        "known_Schwarz_overlap": true,
+        "no_independent_source_or_effect_claim": true
+      },
+      "guzman": {
+        "status": "source_audited",
+        "source": {
+          "status": "publisher_files_verified",
+          "doi": "10.5061/dryad.ffbg79cwn",
+          "title": "A dataset for pollinator diversity and their interactions with plants in the Pacific NorthWest",
+          "license": "https://spdx.org/licenses/CC0-1.0.html",
+          "version_id": "187149",
+          "version_date": "2022-07-12",
+          "version_inventory": [
+            {
+              "version": 3,
+              "date": "2022-07-12",
+              "self": "/api/v2/versions/187149"
+            }
+          ],
+          "metadata_sha256": "bb684746dbcb32ece9611d14033ea0aa9989be8fb05de0ea35c71edad853ef7d",
+          "versions_metadata_sha256": "68827d4ed6261ced388c7d0967ff408d132f7fe0fb6c4519d57a4afe65af5764",
+          "files_metadata_sha256": "192e70ab266cfb8778b40afd59141340b8d7fe041c149835a85885ad0010c53d",
+          "archive_sha256": "0b6323933093a5601726bdf8a26884b78069fa23264221ea9fa1cfe321b034dd",
+          "publisher_member_sha256": {
+            "main_pollinator_plant.csv": "b4d28c8f685975bf8975d1192d4bcb8eb87948875508dc5b449f5eb8051a12e7",
+            "README.txt": "90cbdeb43e57738729f1ae8f88985fd216505bfe0156093bb885ed1bff479b1a"
+          },
+          "files": [
+            {
+              "path": "main_pollinator_plant.csv",
+              "size": 15593459,
+              "digest": "b4d28c8f685975bf8975d1192d4bcb8eb87948875508dc5b449f5eb8051a12e7",
+              "digestType": "sha-256",
+              "status": "copied"
+            },
+            {
+              "path": "README.txt",
+              "size": 3078,
+              "digest": "90cbdeb43e57738729f1ae8f88985fd216505bfe0156093bb885ed1bff479b1a",
+              "digestType": "sha-256",
+              "status": "copied"
+            }
+          ]
+        },
+        "inner_file_inventory": [
+          {
+            "file": "README.txt",
+            "bytes": 3078,
+            "sha256": "90cbdeb43e57738729f1ae8f88985fd216505bfe0156093bb885ed1bff479b1a"
+          },
+          {
+            "file": "main_pollinator_plant.csv",
+            "bytes": 15593459,
+            "sha256": "b4d28c8f685975bf8975d1192d4bcb8eb87948875508dc5b449f5eb8051a12e7"
+          }
+        ],
+        "documentation": [
+          {
+            "file": "README.txt",
+            "sha256": "90cbdeb43e57738729f1ae8f88985fd216505bfe0156093bb885ed1bff479b1a",
+            "documented_fields": [
+              "This database compiles data collected for 17 separate research projects conducted between 2005 and 2017, and contains information on 67,968 pollinators collected from 2005 to 2017. These pollinators were collected through netting, in which case the p",
+              "catalog_number, pollinator_family, pollinator_genus, pollinator_species, pollinator_sex, plant_sp_code, plant_species, collection_method, pantrap_colour, collector_number, day_collected, month_collected, year_collected, time_of_day_collected, locatio",
+              "\"pollinator_family\" is the family to which the pollinator belongs (Character)",
+              "\"pollinator_genus\" is the genus to which the pollinator belongs (Character)",
+              "\"pollinator_species\" is the species name for the pollinator (Character)",
+              "\"plant_sp_code\" is the code for plant species (Character)",
+              "\"plant_species\" is the plant species name at genus level, if possible species level (Character)",
+              "\"collection_method\" is the collection method in the field (Character)",
+              "\"location_description\" is the extended name for the site (Character)",
+              "\"location_name\" is the unique name for the site (Character)",
+              "\"study_director\" Researcher that directed the study (Character)",
+              "\"study\" is the study name (Character)"
+            ]
+          }
+        ],
+        "tables": {
+          "main_pollinator_plant.csv": {
+            "sha256": "b4d28c8f685975bf8975d1192d4bcb8eb87948875508dc5b449f5eb8051a12e7",
+            "encoding": "utf-8-sig",
+            "schema": {
+              "rows": 67954,
+              "headers": [
+                "catalog_number",
+                "pollinator_family",
+                "pollinator_genus",
+                "pollinator_species",
+                "pollinator_sex",
+                "plant_sp_code",
+                "plant_species",
+                "collection_method",
+                "pantrap_colour",
+                "collector_number",
+                "day_collected",
+                "month_collected",
+                "year_collected",
+                "time_of_day_collected",
+                "location_description",
+                "location_name",
+                "habitat",
+                "latitude",
+                "longitude",
+                "basis_of_record",
+                "location_specimen",
+                "study_director",
+                "study"
+              ],
+              "nonempty": {
+                "catalog_number": 67954,
+                "pollinator_family": 67954,
+                "pollinator_genus": 67954,
+                "pollinator_species": 67954,
+                "pollinator_sex": 67954,
+                "plant_sp_code": 67954,
+                "plant_species": 67954,
+                "collection_method": 67954,
+                "pantrap_colour": 67954,
+                "collector_number": 67954,
+                "day_collected": 67954,
+                "month_collected": 67954,
+                "year_collected": 67954,
+                "time_of_day_collected": 67954,
+                "location_description": 67954,
+                "location_name": 67954,
+                "habitat": 67954,
+                "latitude": 67954,
+                "longitude": 67954,
+                "basis_of_record": 67954,
+                "location_specimen": 67954,
+                "study_director": 67954,
+                "study": 67954
+              }
+            },
+            "inventory": {
+              "name_column_candidates": {
+                "pollinator_genus": {
+                  "literal_binomial_rows": 0,
+                  "unique_literal_names": 0,
+                  "NHM_tube_matched_rows": 0,
+                  "NHM_tube_matched_names": 0
+                },
+                "pollinator_species": {
+                  "literal_binomial_rows": 1,
+                  "unique_literal_names": 1,
+                  "NHM_tube_matched_rows": 0,
+                  "NHM_tube_matched_names": 0
+                },
+                "plant_sp_code": {
+                  "literal_binomial_rows": 0,
+                  "unique_literal_names": 0,
+                  "NHM_tube_matched_rows": 0,
+                  "NHM_tube_matched_names": 0
+                },
+                "plant_species": {
+                  "literal_binomial_rows": 31803,
+                  "unique_literal_names": 310,
+                  "NHM_tube_matched_rows": 7500,
+                  "NHM_tube_matched_names": 83
+                }
+              },
+              "sampling_field_inventory": {
+                "pollinator_family": {
+                  "unique": 108,
+                  "nonempty": 67954,
+                  "category_counts": {
+                    "Apidae": 21063,
+                    "Halictidae": 18315,
+                    "Andrenidae": 6233,
+                    "Megachilidae": 4560,
+                    "Syrphidae": 4290,
+                    "Muscoidea": 2230,
+                    "Buprestidae": 1181,
+                    "Bombylidae": 1048,
+                    "Anthomyiidae": 701,
+                    "Tachinidae": 636,
+                    "Vespidae": 614,
+                    "Empididae": 492,
+                    "Crabronidae": 483,
+                    "Ichneumonidae": 445,
+                    "Diptera": 439,
+                    "Cerambycidae": 403,
+                    "Colletidae": 381,
+                    "Chrysididae": 363,
+                    "Wasp": 340,
+                    "Sphecidae": 334,
+                    "Sarcophagidae": 312,
+                    "Pompilidae": 287,
+                    "Muscidae": 232,
+                    "Calliphoridae": 200,
+                    "Conopidae": 194,
+                    "Adelidae": 176,
+                    "Bruchidae": 150,
+                    "Lycaenidae": 144,
+                    "Elateridae": 138,
+                    "Symphyta": 138,
+                    "Asilidae": 126,
+                    "Mordellidae": 120,
+                    "Lygaeidae": 90,
+                    "Cleridae": 74,
+                    "Lepidoptera": 70,
+                    "Bombyliidae": 61,
+                    "Coleoptera": 60,
+                    "Cimbicidae": 58,
+                    "Hesperiidae": 51,
+                    "Hesperidae": 49,
+                    "Scarabaeidae": 47,
+                    "Therevidae": 46,
+                    "Pieridae": 42,
+                    "Formicidae": 42,
+                    "Bibionidae": 40,
+                    "Scathophagidae": 36,
+                    "Hemiptera": 30,
+                    "Tenthredinidae": 24,
+                    "Nymphalidae": 23,
+                    "Cicadellidae": 23,
+                    "Trochilidae": 19,
+                    "Lonchaeidae": 18,
+                    "Rhagionidae": 17,
+                    "Histeridae": 16,
+                    "Miridae": 14,
+                    "Curculionidae": 14,
+                    "Chrysomelidae": 13,
+                    "Papilionidae": 13,
+                    "Cephidae": 13,
+                    "Nemestrinidae": 13,
+                    "Stratiomyidae": 12,
+                    "Carabidae": 11,
+                    "Phalacridae": 10,
+                    "Dermestidae": 8,
+                    "NA": 8,
+                    "Lauxaniidae": 7,
+                    "Dolichopodidae": 7,
+                    "Sesiidae": 6,
+                    "Reduvidae": 6,
+                    "Scoliidae": 6,
+                    "Acroceridae": 6,
+                    "Sphingidae": 5,
+                    "Eristalinae": 5,
+                    "Orthoptera": 5,
+                    "Forficulidae": 4,
+                    "Scutelleridae": 4,
+                    "Coccinellidae": 4,
+                    "Pentatomidae": 4,
+                    "Cercopidae": 4,
+                    "Noctuidae": 4,
+                    "Argidae": 3,
+                    "Odonata": 3,
+                    "Tipulidae": 2,
+                    "Xylophagidae": 2,
+                    "Mantispidae": 2,
+                    "Chamaemyiidae": 2,
+                    "Mutillidae": 2,
+                    "Raphidiidae": 2,
+                    "Isopoda": 2,
+                    "Oestridae": 2,
+                    "Neuroptera": 2,
+                    "Staphylinidae": 2,
+                    "Meloidae": 2,
+                    "Chalcididae": 2,
+                    "Acrididae": 1,
+                    "Oecophoridae": 1,
+                    "Berytidae": 1,
+                    "Geometridae": 1,
+                    "Perilampidae": 1,
+                    "Acanthosomatidae": 1,
+                    "Sepsidae": 1,
+                    "Siricidae": 1,
+                    "Pipunculidae": 1,
+                    "Sciomyzidae": 1,
+                    "Mycetophilidae": 1,
+                    "Crambidae": 1,
+                    "Brachonidae": 1,
+                    "Erebidae": 1
+                  }
+                },
+                "collection_method": {
+                  "unique": 5,
+                  "nonempty": 67954,
+                  "category_counts": {
+                    "net": 37238,
+                    "Pantrap, yellow": 9627,
+                    "Pantrap, white": 9003,
+                    "Pantrap, blue": 7789,
+                    "Pantrap": 4297
+                  }
+                },
+                "study": {
+                  "unique": 14,
+                  "nonempty": 67954
+                }
+              }
+            }
+          }
+        },
+        "parent_DOI_exact_overlap": false,
+        "known_Schwarz_overlap": false,
+        "no_independent_source_or_effect_claim": true
+      }
+    },
+    "raw_rows_exported": false
+  }
+}

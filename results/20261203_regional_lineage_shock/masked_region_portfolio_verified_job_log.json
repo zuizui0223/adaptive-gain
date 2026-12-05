@@ -1,0 +1,83 @@
+{
+  "run": 47243220190,
+  "job": 144738967132,
+  "head": "f0b1d9ca4636953b112d58fddd81326fd388f425",
+  "artifact_digest_reported": "965d217d264d970d5efbd8c05a52b1547cec35a3a4e81cec2e3a00c692163da8",
+  "result": {
+    "source_audit": {
+      "original_all_WCVP_name_rows": 1448984,
+      "strict_NHM_names_exact_WCVP_accepted": 23057,
+      "NHM_names_WCVP_accepted_ambiguous": 1,
+      "original_all_WCVP_distribution_rows": 1995338,
+      "matched_extinct_doubtful_unknown_or_missing_excluded": 582,
+      "regional_native_taxon_incidence": 200563,
+      "source_non_native_explicitly_introduced": 65831,
+      "global_TDWG3_regions_with_source_native_trait_taxa": 366,
+      "globally_unique_accepted_NHM_source_native_species": 23021
+    },
+    "original_state_replay": 10685,
+    "primary_native": {
+      "region_count": 318,
+      "fold_rule": "balanced SHA256 of region key; no spatial independence",
+      "fold_assignment_sha256": "9e84013e74de1787b2da3fbc4ff7ebd0f93b7db2fa0597435c59c680b6d36297",
+      "flows": [
+        {
+          "fold": 0,
+          "train_regions": 254,
+          "test_regions": 64,
+          "sampled": 8022,
+          "matched_train": 190,
+          "scored_targets": 190,
+          "retained_targets": 126,
+          "retained_focals": 13
+        },
+        {
+          "fold": 1,
+          "train_regions": 254,
+          "test_regions": 64,
+          "sampled": 8014,
+          "matched_train": 186,
+          "scored_targets": 186,
+          "retained_targets": 123,
+          "retained_focals": 13
+        },
+        {
+          "fold": 2,
+          "train_regions": 254,
+          "test_regions": 64,
+          "sampled": 8015,
+          "matched_train": 187,
+          "scored_targets": 187,
+          "retained_targets": 119,
+          "retained_focals": 12
+        },
+        {
+          "fold": 3,
+          "train_regions": 255,
+          "test_regions": 63,
+          "sampled": 8033,
+          "matched_train": 171,
+          "scored_targets": 171,
+          "retained_targets": 81,
+          "retained_focals": 10
+        },
+        {
+          "fold": 4,
+          "train_regions": 255,
+          "test_regions": 63,
+          "sampled": 8044,
+          "matched_train": 209,
+          "scored_targets": 209,
+          "retained_targets": 115,
+          "retained_focals": 11
+        }
+      ],
+      "focal_units": 17,
+      "focal_fold_units": 59,
+      "qualifying_folds": 5,
+      "status": "insufficient_support"
+    },
+    "host_candidate_not_reopened": true,
+    "no_actual_function_or_independent_validation_claim": true
+  }
+}
